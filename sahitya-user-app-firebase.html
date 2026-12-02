@@ -1698,8 +1698,30 @@ html body .wauth .wfl label{color:var(--text)}
 .wz .wzgal{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 20px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--text);font:inherit;font-weight:700}.wz .wzgal svg{width:22px;height:22px}
 .wz .wzn{margin-top:10px;border-radius:18px;height:56px;width:100%}
 .wz .wzlg{text-align:center;margin-top:16px;color:var(--muted)}
+.wz .wzrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px;width:100%;box-sizing:border-box}
+.wz .wzrow .wzin{min-width:0;padding:0 8px!important;gap:6px!important;margin-bottom:14px}
+.wz .wzrow .wzi{width:20px;height:20px}.wz .wzrow .wzi svg{width:20px;height:20px}
+.wz .wzrow .wzin input{width:100%;min-width:0;font-size:16px}
+.wz .wzrow .wzx{width:26px;height:26px}.wz .wzrow .wzx svg{width:14px;height:14px}
+.wz,.wz .wzst{max-width:100%;overflow-x:hidden}
 .wz .werr{min-height:20px;margin:6px 2px 0;color:#e5484d;font-size:14px;text-align:center}
 html body .wz .wzn,html body .wz #wBtn.wbtn{background:linear-gradient(135deg,var(--g1),var(--g2))!important;color:#fff!important}
+/* p64: বইয়ের সারি (সার্চ, ডাউনলোড/লাইব্রেরি, সব দেখুন) */
+.brows{display:flex;flex-direction:column;gap:18px}
+.brow{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:0 2px}
+.brow .brv{flex:none;width:30%;max-width:118px;min-width:92px;border-radius:12px;overflow:hidden;background:var(--card2);box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.brow .brv img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.brow .brb{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding-top:2px}
+.brow .brt{font-weight:800;font-size:17px;line-height:1.3;color:var(--g2,var(--wa));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brow .bra{font-weight:700;font-size:15px;color:var(--text);display:flex;align-items:center;gap:4px;min-width:0}
+.brow .brg{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.brow .brm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--text);margin-top:2px}
+.brow .brm span{display:inline-flex;align-items:center;gap:5px}.brow .brm svg{width:17px;height:17px;color:var(--muted)}
+.brow .brr{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.brow .brr .bgb{width:38px;height:38px}
+.brow .saved-pill{font-size:12px}
+.brows{padding-top:8px}.brow+.brow{margin-top:18px}.brows .brow+.brow{margin-top:0}
+.wrej{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.14);color:#e5484d;font-size:.82rem;line-height:1.5}.wrej.big{margin:10px 0;padding:12px;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -2393,6 +2415,10 @@ html[data-theme=dark] .nbtoc .chlist .ch .chn{background:#c4161f!important;borde
   <div class="splash-book"><svg class="arc" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/></svg></div><div class="splash-load">উপন্যাস লোড হচ্ছে…</div><div class="splash-ver">ভার্সন ১.০</div>
 </div>
 
+<script>window.LOGO_URI=(document.querySelector('#splash .splash-logo')||{}).src||'';
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!t.dataset.lgf&&window.LOGO_URI&&t.src!==window.LOGO_URI){t.dataset.lgf='1';t.src=window.LOGO_URI;t.style.objectFit='contain'}},true);
+(function(){function lg(){var u=window.LOGO_URI;if(!u)return;document.querySelectorAll('.sav,.ava,.wav2,#wavBox').forEach(function(el){var c=el.firstElementChild;if(el.children.length===1&&c.tagName==='IMG'&&c.getAttribute('data-lgo'))return;el.innerHTML='<img data-lgo="1" src="'+u+'" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:50%;background:#fbf8ef">'})}
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(lg,30)}).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 <script>window.__t0=Date.now();</script>
 <div id="app" class="app"></div>
 
@@ -2623,6 +2649,7 @@ function wrapTitle(t) {
   if (cur) lines.push(cur); return lines.slice(0, 4);
 }
 function coverUri(b) {
+  if (window.LOGO_URI && !(b.cover && /^data:/.test(b.cover))) return window.LOGO_URI;
   if (b.cover && /^data:/.test(b.cover)) return b.cover;
   const c = b.colors || ['#8e1b1b', '#d9a066']; const lines = wrapTitle(b.title); const y0 = 190 - (lines.length - 1) * 24;
   const f = "font-family=\"'Noto Sans Bengali','Hind Siliguri',sans-serif\"";
@@ -3110,8 +3137,8 @@ function startTimeTracker() {
 /* ---------- ট্যাপ/ক্লিক সাউন্ড ---------- */
 const CLK_SND = 'data:audio/mpeg;base64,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AANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zYsRvAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/82DEcAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/82LEbwAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NixG8AAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zYsRvAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/82DEcAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
 let clkCtx = null, clkBuf = null, clkAud = null;
-function clkPlay() {
-  if (store.get('jp_snd', true) === false) return;
+function clkPlay(ev) {
+  if (store.get('jp_snd', true) === false || (ev && ev.isTrusted === false)) return;
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (AC) {
@@ -3304,7 +3331,7 @@ async function wCats() {
 }
 async function wMyBooks() {
   const q = await WR.fs.collection('books').where('ownerUid', '==', WR.user.uid).get();
-  return q.docs.map((d) => Object.assign({}, d.data(), { id: d.id })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return q.docs.map((d) => Object.assign({}, d.data(), { id: d.id })).filter((b) => !b.trash).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
 async function wBook(id) {
   const d = await WR.fs.doc('books/' + id).get(); if (!d.exists) return null; const x = d.data(); return x.ownerUid === WR.user.uid ? Object.assign({}, x, { id }) : null;
@@ -3602,12 +3629,15 @@ async function viewWriter(seg) {
   else { try { const pd = await WR.fs.doc('config/perms').get(); WR.perms = pd.exists ? pd.data() : {}; } catch (e) { WR.perms = {}; } }
   const s1 = seg[1] || ''; 
   if (!WR.user) return s1 === 'signup' ? wSignup() : wLogin();
+  if (WR.prof && WR.prof.banned) return wPage('লেখক প্যানেল', '<div class="wgate"><div class="big">⛔</div><p><b>আপনার আইডি স্থায়ীভাবে নিষিদ্ধ করা হয়েছে।</b></p><button class="wbtn ghost" data-w="logout">লগ আউট</button></div>', null, true);
+  if (WR.prof && (WR.prof.restrictUntil || 0) > Date.now()) return wPage('লেখক প্যানেল', '<div class="wgate"><div class="big">⛔</div><p><b>আপনার লেখক অ্যাকাউন্ট সাময়িকভাবে সীমিত।</b><br>আর প্রায় ' + bn(Math.ceil((WR.prof.restrictUntil - Date.now()) / 864e5)) + ' দিন বাকি। এই সময়ে নতুন বই বা পর্ব যোগ করা যাবে না।</p><button class="wbtn ghost" data-w="logout">লগ আউট</button></div>', null, true);
   if (WR.prof && WR.prof.blocked) return wPage('লেখক প্যানেল', '<div class="wgate"><div class="big">⛔</div><p>আপনার লেখক অ্যাকাউন্ট বন্ধ করা আছে। যোগাযোগ করুন।</p><button class="wbtn ghost" data-w="logout">লগ আউট</button></div>', null, true);
   if (WR.prof && WR.prof.status === 'pending') return wPage('লেখক প্যানেল', '<div class="wgate"><div class="big">⏳</div><p><b>আপনার লেখক আইডি রিভিউয়ে আছে</b></p><p>অ্যাডমিন অ্যাকাউন্টটি গ্রহণ করলে আপনি বই প্রকাশ করতে পারবেন।</p><button class="wbtn" data-w="retry">অবস্থা দেখুন</button> <button class="wbtn ghost" data-w="logout">লগ আউট</button></div>', null, true);
   if (WR.prof && WR.prof.status === 'rejected') return wPage('লেখক প্যানেল', '<div class="wgate"><div class="big">🚫</div><p>আপনার লেখক আইডির আবেদন গ্রহণ করা হয়নি। যোগাযোগ করুন।</p><button class="wbtn ghost" data-w="logout">লগ আউট</button></div>', null, true);
   try {
     if (!s1) return await wDash();
     if (s1 === 'books') return await wBooks();
+    if (s1 === 'bin') return await wBin();
     if (s1 === 'stats') return await wStats();
     if (s1 === 'profile') return wProfile();
     if (s1 === 'msg') return await wInbox();
@@ -3833,13 +3863,32 @@ async function wLikes(tab) {
 }
 
 /* ---- গল্পের তালিকা ---- */
+/* ---- লেখকের রিসাইকেল বিন (৩০ দিন) ---- */
+const WT_DAYS = 30;
+async function wTrashPut(kind, bid, cid, data, nch, withBook) {
+  const id = WR.user.uid + '_' + kind + '_' + bid + (cid ? '_' + cid : '');
+  const o = { uid: WR.user.uid, kind, bid: String(bid), cid: cid ? String(cid) : '', at: Date.now(), title: String(data.title || ''), n: +data.n || 0, nch: nch || 0, wb: !!withBook, data: JSON.stringify(data) };
+  try { o.expAt = firebase.firestore.Timestamp.fromMillis(Date.now() + WT_DAYS * 864e5); } catch (e) { /* ignore */ }
+  await WR.fs.doc('wtrash/' + id).set(o);
+}
+async function wBin() {
+  let items = [];
+  try { const q = await WR.fs.collection('wtrash').where('uid', '==', WR.user.uid).get(); items = q.docs.map((d) => Object.assign({}, d.data(), { _id: d.id })); }
+  catch (e) { return wPage('রিসাইকেল বিন', '<div class="wgate"><p>বিন লোড করা যায়নি। Firestore Rules-এ wtrash অংশ যোগ হয়েছে কি?</p></div>', 'books', false); }
+  const now = Date.now(), dead = items.filter((x) => now - x.at > WT_DAYS * 864e5);
+  dead.forEach((x) => WR.fs.doc('wtrash/' + x._id).delete().catch(() => {}));
+  items = items.filter((x) => !dead.includes(x) && !x.wb).sort((a, b) => b.at - a.at);
+  const rows = items.map((x) => { const left = Math.max(0, Math.ceil((x.at + WT_DAYS * 864e5 - now) / 864e5));
+    return '<div class="wbk"><div class="in"><div class="tp"><span class="tt">' + (x.kind === 'b' ? 'গল্প: ' : 'পর্ব ' + bn(x.n) + ': ') + esc(x.title || '—') + '</span></div><div class="sb">' + (x.kind === 'b' ? bn(x.nch) + ' টি পর্বসহ • ' : '') + 'আর ' + bn(left) + ' দিন পর চিরতরে মুছে যাবে</div><div class="sts"><button class="wbtn sm go" data-w="bin-res" data-id="' + esc(x._id) + '">ফেরত আনুন</button><button class="wbtn sm ghost" data-w="bin-del" data-id="' + esc(x._id) + '">চিরতরে মুছুন</button></div></div></div>'; }).join('');
+  return wPage('রিসাইকেল বিন', '<p class="wnote">মুছে ফেলা গল্প বা পর্ব এখানে ৩০ দিন থাকে। ফেরত আনলে সেটি আবার রিভিউয়ে যাবে। ৩০ দিন পর নিজে থেকেই সার্ভার থেকে মুছে যাবে।</p>' + (rows || '<div class="wgate"><p>বিন খালি</p></div>'), 'books', false);
+}
 async function wBooks() {
   const books = await wMyBooks();
   const list = books.map((b) => '<div class="wbk"><div class="cv">' + (b.cover ? '<img src="' + esc(b.cover) + '" alt="">' : '<span class="nc">' + esc(b.title) + '</span>') + '<span class="bd2' + (b.done ? '' : ' on') + '">' + (b.done ? 'সম্পূর্ণ' : 'চলমান') + '</span></div><div class="in"><div class="tp"><button class="tt" data-w="go" data-href="/w/book/' + esc(b.id) + '">' + esc(b.title) + '</button><button class="mn" data-w="bk-menu" data-id="' + esc(b.id) + '" data-t="' + esc(b.title) + '" aria-label="আরও অপশন">⋮</button></div>' +
-    '<span class="bdc' + (b.done ? ' dn' : '') + '">' + (b.done ? 'সম্পূর্ণ' : 'চলমান') + '</span><div class="sb">' + WI.pen2 + 'ক্যাটাগরি: ' + esc(b.cat || '—') + '</div><div class="chs">' + wChip(b) + '</div>' +
+    '<span class="bdc' + (b.done ? ' dn' : '') + '">' + (b.done ? 'সম্পূর্ণ' : 'চলমান') + '</span><div class="sb">' + WI.pen2 + 'ক্যাটাগরি: ' + esc(b.cat || '—') + '</div><div class="chs">' + wChip(b) + '</div>' + (b.st === 'rejected' && b.rej ? '<div class="wrej">বাতিলের কারণ: ' + esc(b.rej) + '</div>' : '') +
     '<div class="sts"><span class="lv' + (b.pub ? '' : ' off') + '">● ' + (b.pub ? 'লাইভ' : 'রিভিউ') + '</span><span aria-label="' + bn(b.reads || 0) + ' ভিউ">' + WI.eye + 'ভিউ ' + fmtN(b.reads || 0) + '</span></div>' +
     '<button class="wbtn sm go" data-w="go" data-href="/w/chs/' + esc(b.id) + '">' + WI.plus + 'পর্ব যোগ <i>→</i></button></div></div>').join('');
-  return wPage('আমার বই', '<button class="wnew" data-w="go" data-href="/w/book">' + WI.plus + 'নতুন গল্প যোগ করুন</button>' + (list || '<div class="wgate"><p>এখনো কোনো গল্প নেই</p></div>'), 'books', false);
+  return wPage('আমার বই', '<button class="wnew" style="background:var(--cd,#1b1b1f);color:inherit;border:1.5px solid rgba(128,128,128,.4);box-shadow:none;margin-bottom:8px" data-w="go" data-href="/w/bin">রিসাইকেল বিন</button><button class="wnew" data-w="go" data-href="/w/book">' + WI.plus + 'নতুন গল্প যোগ করুন</button>' + (list || '<div class="wgate"><p>এখনো কোনো গল্প নেই</p></div>'), 'books', false);
 }
 
 /* ---- 'এটি কি বইয়ের শেষ পর্ব?' সুইচ ---- */
@@ -3902,8 +3951,8 @@ async function wChs(bid) {
   const PENI = P('<path d="M4 20l4-1 11-11-3-3L5 16z"/>'), TRI = P('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>');
   const wc = (c) => wWords(String(c.text || c.html || '').replace(/<[^>]*>/g, ' '));
   const body = '<div class="wsum"><div class="cv">' + (b.cover ? '<img src="' + esc(b.cover) + '" alt="">' : '') + '</div><div class="in"><b class="t">' + esc(b.title) + '</b><span>লেখক: ' + esc(b.author) + ' • ' + (b.done ? 'সমাপ্ত' : 'চলমান') + '</span>' + (b.pub ? '<span class="lvc">লাইভ</span>' : wChip(b)) + '</div></div>' +
-    (b.done ? '' : '<button class="wnewc" data-w="go" data-href="/w/ch/' + esc(bid) + '">' + PENI + '<span>+ নতুন অধ্যায় লিখুন</span></button>') +
-    '<div class="wsech"><h2>অধ্যায় সমূহ</h2><span>' + bn(cs.length) + '</span></div>' + (cs.length ? cs.map((c) => '<div class="wrow2"><span class="no">' + bn(c.n) + '</span><div class="ti"><b>অধ্যায় ' + bn(c.n) + (c.title ? ': ' + esc(c.title) : '') + '</b><small>' + fd(c.d) + ' • ' + bn(wc(c)) + ' শব্দ • ' + (c.pub ? 'প্রকাশিত' : 'রিভিউ') + '</small></div><button class="wcir" data-w="go" data-href="/w/ch/' + esc(bid) + '/' + esc(c.id) + '" aria-label="' + esc(c.title || ('পর্ব ' + c.n)) + ' এডিট">' + PENI + '</button><button class="wcir dl" data-w="del-ch-row" data-b="' + esc(bid) + '" data-id="' + esc(c.id) + '" data-fin="' + (c.fin ? 1 : 0) + '" aria-label="মুছুন">' + TRI + '</button></div>').join('') : '<div class="wgate"><p>এখনো কোনো পর্ব নেই</p></div>') +
+    (b.st === 'rejected' && b.rej ? '<div class="wrej big">এই গল্পটি বাতিল হয়েছে। কারণ: ' + esc(b.rej) + '<br><small>ঠিক করে গল্পের তথ্য আবার সেভ করলে পুনরায় রিভিউয়ে যাবে।</small></div>' : '') + (b.done ? '' : '<button class="wnewc" data-w="go" data-href="/w/ch/' + esc(bid) + '">' + PENI + '<span>+ নতুন অধ্যায় লিখুন</span></button>') +
+    '<div class="wsech"><h2>অধ্যায় সমূহ</h2><span>' + bn(cs.length) + '</span></div>' + (cs.length ? cs.map((c) => '<div class="wrow2"><span class="no">' + bn(c.n) + '</span><div class="ti"><b>অধ্যায় ' + bn(c.n) + (c.title ? ': ' + esc(c.title) : '') + '</b><small>' + fd(c.d) + ' • ' + bn(wc(c)) + ' শব্দ • ' + (c.pub ? 'প্রকাশিত' : c.st === 'rejected' ? 'বাতিল' : 'রিভিউ') + '</small>' + (c.st === 'rejected' && c.rej ? '<div class="wrej">বাতিলের কারণ: ' + esc(c.rej) + '</div>' : '') + '</div><button class="wcir" data-w="go" data-href="/w/ch/' + esc(bid) + '/' + esc(c.id) + '" aria-label="' + esc(c.title || ('পর্ব ' + c.n)) + ' এডিট">' + PENI + '</button><button class="wcir dl" data-w="del-ch-row" data-b="' + esc(bid) + '" data-id="' + esc(c.id) + '" data-fin="' + (c.fin ? 1 : 0) + '" aria-label="মুছুন">' + TRI + '</button></div>').join('') : '<div class="wgate"><p>এখনো কোনো পর্ব নেই</p></div>') +
     (b.done ? '<p class="wnote">গল্পটি সমাপ্ত — আর নতুন পর্ব যোগ করা যাবে না। আগের পর্ব এডিট বা ডিলিট করতে পারবেন।</p>' : '');
   return wPage('এপিসোড', body, null, true);
 }
@@ -3919,8 +3968,8 @@ async function wEditor(bid, cid) {
   if (!cid && b.done) return wPage('পর্ব', '<div class="wgate"><p>গল্পটি সমাপ্ত — আর নতুন পর্ব যোগ করা যাবে না</p></div>', 'books');
   const lock = false; const nn = c ? c.n : (cs.reduce((m, x) => Math.max(m, x.n || 0), 0) + 1);
   const dr = store.get(wDraftKey(bid, cid), null); const html = dr && dr.html ? wSan(dr.html) : (c ? (c.html ? wSan(c.html) : esc(c.text || '').replace(/\n/g, '<br>')) : '');
-  WR.dirty = false; WR.ed = { adult: !!b.adult, bid, cid, nums: cs.filter((x) => x.id !== cid).map((x) => x.n), lock, pub: !!(c && c.pub), oldN: c ? c.n : null, fin: false, fin0: !!(c && c.fin) };
-  const body = (c && c.pub ? '<div class="wcard">এই পর্ব লাইভ আছে। সেভ করলে পরিবর্তন সাথে সাথে পাঠকদের কাছে দেখা যাবে।</div>' : '') +
+  WR.dirty = false; WR.ed = { adult: !!b.adult, bid, cid, nums: cs.filter((x) => x.id !== cid).map((x) => x.n), lock, pub: !!(c && c.pub), oldN: c ? c.n : null, fin: false, fin0: !!(c && c.fin), rej: !!(c && c.st === 'rejected') };
+  const body = (c && c.st === 'rejected' ? '<div class="wrej big">এই পর্বটি বাতিল হয়েছে। কারণ: ' + esc(c.rej || '—') + '<br><small>ঠিক করে সেভ করলে আবার রিভিউয়ে যাবে।</small></div>' : '') + (c && c.pub ? '<div class="wcard">এই পর্ব লাইভ আছে। সেভ করলে পরিবর্তন সাথে সাথে পাঠকদের কাছে দেখা যাবে।</div>' : '') +
     '<div class="wedc"><div class="cv">' + (b.cover ? '<img src="' + esc(b.cover) + '" alt="">' : '') + '</div><div class="in"><b>' + esc(b.title) + '</b><span>পর্ব ' + bn(nn) + ' লিখছেন</span></div>' + (b.pub ? '<span class="lvc">লাইভ</span>' : '') + '</div>' +
     '<div class="wedbar"><label class="n"><span>পর্ব •</span><input id="wc-n" type="number" inputmode="numeric" min="1" value="' + nn + '"' + (lock ? ' disabled' : '') + ' aria-label="পর্ব নম্বর"></label><label class="t"><input id="wc-t" type="text" value="' + esc(c ? c.title : '') + '" placeholder="শিরোনাম লিখুন…" aria-label="শিরোনাম"></label><label class="s"><span>🕐 প্রকাশের সময়</span><input id="wc-sc" type="datetime-local" aria-label="প্রকাশের সময়" value="' + (c && c.sc ? new Date(c.sc - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '') + '"></label></div>' +
     '<div class="wedcard"><div class="wtb" role="toolbar" aria-label="লেখার টুল"><button type="button" data-w="fmt" data-c="bold" aria-label="বোল্ড"><b>B</b></button><button type="button" data-w="fmt" data-c="italic" aria-label="ইটালিক"><i>I</i></button><button type="button" data-w="fmt" data-c="underline" aria-label="আন্ডারলাইন"><u>U</u></button><span class="sp"></span><span id="wWc" aria-live="polite"></span></div>' +
@@ -3967,15 +4016,16 @@ async function wClick(ev) {
       case 'wz-clr': { const i = document.getElementById(el.dataset.id); if (i) { i.value = ''; i.focus(); } break; }
       case 'wz-g': { document.getElementById('ws-gn').value = el.dataset.v; document.querySelectorAll('.wzg').forEach((x) => x.classList.toggle('on', x === el)); wzErr(''); break; }
       case 'pw': { const i = document.getElementById(el.dataset.id); if (i) i.type = i.type === 'password' ? 'text' : 'password'; break; }
-      case 'pick-av': { const f = document.getElementById('wavF'); if (f) f.click(); break; }
+      case 'pick-av': { toast('লেখকের ছবি নীল চিরকুটের লোগোই থাকবে'); break; }
       case 'fin-on': {
         const E = WR.ed; if (!E || E.fin) break; const bx = document.getElementById('wFin'); if (!bx || bx.querySelector('[data-w="fin-on"]').classList.contains('on')) break;
         showDialog({ title: 'এটি কি বইয়ের শেষ পর্ব?', text: 'আপনি যদি এটি একবার On করেন, তাহলে দ্বিতীয়বার আর Off করতে পারবেন না। আপনি কি এটি On করতে চান?', no: 'না, On করব না', yes: 'হ্যাঁ, On করব', onYes: () => { E.fin = true; WR.dirty = true; const b2 = document.getElementById('wFin'); if (b2) { b2.querySelector('[data-w="fin-on"]').classList.add('on'); b2.querySelector('[data-w="fin-off"]').classList.remove('on'); } } }); break;
       }
       case 'del-ch-row': {
         const bid = el.dataset.b, cid = el.dataset.id; if (el.dataset.fin === '1') { toast('বইয়ের শেষ পর্ব মুছা যাবে না — এডিট করতে পারবেন'); break; }
-        showDialog({ title: 'পর্ব মুছবেন?', text: 'এই পর্বটি পাঠকদের কাছ থেকেও মুছে যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try {
+        showDialog({ title: 'পর্ব মুছবেন?', text: 'এই পর্বটি পাঠকদের কাছ থেকেও সরে যাবে। রিসাইকেল বিনে ৩০ দিন থাকবে, ফেরত আনা যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try {
           const ref = WR.fs.doc('books/' + bid + '/chapters/' + cid), d = await ref.get(), c = d.exists ? d.data() : {};
+          if (d.exists) await wTrashPut('c', bid, cid, c);
           await ref.delete(); await wSyncBook({ bid, cid, pub: !!c.pub, oldN: c.n }, 'del', {});
           toast('মুছে ফেলা হয়েছে'); route(); } catch (x) { toast(wErr(x)); } } }); break;
       }
@@ -4035,8 +4085,8 @@ async function wClick(ev) {
       }
       case 'bk-menu': { openSheet('<div class="grab"></div><div class="cxsheet"><h3>' + esc(el.dataset.t || 'গল্প') + '</h3><button class="wbtn ghost" style="display:block;width:100%;margin:8px 0" data-w="go" data-href="/w/book/' + esc(el.dataset.id) + '">এডিট করুন</button><button class="wbtn ghost" style="display:block;width:100%;color:#ff6b6b;background:transparent!important;border:1.5px solid #e5484d;box-shadow:none" data-w="del-book" data-id="' + esc(el.dataset.id) + '" data-t="' + esc(el.dataset.t || '') + '">গল্প মুছুন</button></div>'); break; }
       case 'del-book': { closeSheet();
-        const id = el.dataset.id; showDialog({ title: 'গল্প মুছবেন?', text: '"' + el.dataset.t + '" ও এর সব পর্ব মুছে যাবে। বইটি লাইভ থাকলে পাঠকদের কাছ থেকেও চলে যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => {
-          try { const cs = await wChaps(id); for (const c of cs) await WR.fs.doc('books/' + id + '/chapters/' + c.id).delete(); await WR.fs.doc('books/' + id).delete(); toast('মুছে ফেলা হয়েছে'); if (/^\/w\/book\//.test(curPath)) { WR.dirty = false; nav('/w/books', true); } else route(); } catch (x) { toast(wErr(x)); } } }); break;
+        const id = el.dataset.id; showDialog({ title: 'গল্প মুছবেন?', text: '"' + el.dataset.t + '" ও এর সব পর্ব রিসাইকেল বিনে যাবে (৩০ দিন)। বইটি লাইভ থাকলে পাঠকদের কাছ থেকে সরে যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => {
+          try { const cs = await wChaps(id), bd = await WR.fs.doc('books/' + id).get(); await wTrashPut('b', id, '', bd.data(), cs.length); for (const c of cs) { await wTrashPut('c', id, c.id, c, 0, true); await WR.fs.doc('books/' + id + '/chapters/' + c.id).delete(); } await WR.fs.doc('books/' + id).delete(); toast('মুছে ফেলা হয়েছে'); if (/^\/w\/book\//.test(curPath)) { WR.dirty = false; nav('/w/books', true); } else route(); } catch (x) { toast(wErr(x)); } } }); break;
       }
       case 'save-ch': {
         const E = WR.ed, ed = document.getElementById('wEd'), text = (ed.innerText || '').replace(/ /g, ' ').trim(), n = +wv('wc-n'), ti = wv('wc-t');
@@ -4044,16 +4094,36 @@ async function wClick(ev) {
         wSet(''); wBusy(1);
         try {
           const f = { n, title: ti || ('পর্ব ' + n), text: text.replace(/\n+/g, '\n\n'), html: wSan(ed.innerHTML) }; if (E.fin) f.fin = true; { const sv = wv('wc-sc'); f.sc = sv ? new Date(sv).getTime() : 0; }
-          const vip = wIsVip() && !E.adult; let ncid = E.cid; if (vip) { f.pub = true; if (!E.cid) f.pa = Date.now(); }
+          const vip = wIsVip() && !E.adult; if (E.rej) f.st = vip ? 'live' : 'review'; let ncid = E.cid; if (vip) { f.pub = true; if (!E.cid) f.pa = Date.now(); }
           if (E.cid) await WR.fs.doc('books/' + E.bid + '/chapters/' + E.cid).update(f);
           else { const id = String(wnid()); ncid = id; await WR.fs.doc('books/' + E.bid + '/chapters/' + id).set(Object.assign(f, { id: +id, b: +E.bid, pub: vip, audio: null, d: Date.now(), v: 0, ownerUid: WR.user.uid })); }
           if (vip) await wVipChapter(E, ncid, f); else if (E.cid) await wSyncBook(E, 'upd', f); await wFinishBook(E);
           store.del(wDraftKey(E.bid, E.cid)); WR.dirty = false; toast(vip ? (f.sc && f.sc > Date.now() ? 'পর্ব নির্ধারিত সময়ে প্রকাশ হবে' : 'পর্ব প্রকাশিত হয়েছে') : E.pub ? 'পর্ব আপডেট হয়েছে' : 'পর্ব রিভিউয়ের জন্য পাঠানো হয়েছে'); goBack();
         } catch (x) { wSet(wErr(x)); wBusy(0); } break;
       }
+      case 'bin-res': { const id = el.dataset.id; try {
+        const td = await WR.fs.doc('wtrash/' + id).get(); if (!td.exists) { route(); break; }
+        const x = td.data(), d = JSON.parse(x.data); delete d.id;
+        if (x.kind === 'b') {
+          const cq = await WR.fs.collection('wtrash').where('uid', '==', WR.user.uid).get();
+          const bk = Object.assign({}, d, { pub: false, st: 'review', chs: [] }); delete bk.rej; delete bk.trash;
+          await WR.fs.doc('books/' + x.bid).set(bk);
+          for (const s of cq.docs) { const y = s.data(); if (y.kind === 'c' && y.bid === x.bid && y.wb) { const c = JSON.parse(y.data); delete c.id; c.pub = false; if (c.st) c.st = 'review'; await WR.fs.doc('books/' + x.bid + '/chapters/' + y.cid).set(c); await s.ref.delete(); } }
+        } else {
+          const b = await WR.fs.doc('books/' + x.bid).get(); if (!b.exists) { toast('আগে গল্পটি ফেরত আনুন'); break; }
+          const cs = await wChaps(x.bid); if (cs.some((e) => +e.n === +d.n)) d.n = Math.max(0, ...cs.map((e) => +e.n || 0)) + 1;
+          d.pub = false; if (d.st) d.st = 'review';
+          await WR.fs.doc('books/' + x.bid + '/chapters/' + x.cid).set(d);
+        }
+        await WR.fs.doc('wtrash/' + id).delete(); toast('ফেরত এসেছে — রিভিউয়ে আছে'); route();
+      } catch (x) { toast(wErr(x)); } break; }
+      case 'bin-del': { const id = el.dataset.id; showDialog({ title: 'চিরতরে মুছবেন?', text: 'এটি আর ফেরত আনা যাবে না।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try {
+        const td = await WR.fs.doc('wtrash/' + id).get(); const x = td.exists ? td.data() : null;
+        if (x && x.kind === 'b') { const cq = await WR.fs.collection('wtrash').where('uid', '==', WR.user.uid).get(); for (const s of cq.docs) { const y = s.data(); if (y.kind === 'c' && y.bid === x.bid && y.wb) await s.ref.delete(); } }
+        await WR.fs.doc('wtrash/' + id).delete(); toast('চিরতরে মুছে ফেলা হয়েছে'); route(); } catch (x) { toast(wErr(x)); } } }); break; }
       case 'del-ch': {
         const E = WR.ed; if (E.fin0) { toast('বইয়ের শেষ পর্ব মুছা যাবে না — এডিট করতে পারবেন'); break; }
-        showDialog({ title: 'পর্ব মুছবেন?', text: E.pub ? 'এই পর্বটি পাঠকদের কাছ থেকেও মুছে যাবে।' : 'এই পর্বটি মুছে যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try { await WR.fs.doc('books/' + E.bid + '/chapters/' + E.cid).delete(); await wSyncBook(E, 'del', {}); store.del(wDraftKey(E.bid, E.cid)); WR.dirty = false; toast('মুছে ফেলা হয়েছে'); goBack(); } catch (x) { toast(wErr(x)); } } }); break;
+        showDialog({ title: 'পর্ব মুছবেন?', text: (E.pub ? 'এই পর্বটি পাঠকদের কাছ থেকেও সরে যাবে। ' : '') + 'রিসাইকেল বিনে ৩০ দিন থাকবে, ফেরত আনা যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try { const rf = WR.fs.doc('books/' + E.bid + '/chapters/' + E.cid), dd = await rf.get(); if (dd.exists) await wTrashPut('c', E.bid, E.cid, dd.data()); await rf.delete(); await wSyncBook(E, 'del', {}); store.del(wDraftKey(E.bid, E.cid)); WR.dirty = false; toast('মুছে ফেলা হয়েছে'); goBack(); } catch (x) { toast(wErr(x)); } } }); break;
       }
     }
   } catch (x) { console.warn(x); toast(wErr(x)); }
@@ -4665,10 +4735,18 @@ function bgcard(b) {
   const on = getSaved().indexOf(b.id) >= 0;
   return '<div class="bgc" data-act="book" data-id="' + esc(b.id) + '"><div class="bgv"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + '" loading="lazy" decoding="async"></div><div class="bgr"><div class="bgt"><b>' + esc(b.title) + '</b><span>' + esc(b.author) + VER + '</span></div><button class="bgb' + (on ? ' on' : '') + '" data-act="fav-q" data-id="' + esc(b.id) + '" aria-label="বুকমার্ক">' + (IC.save || '') + '</button></div></div>';
 }
-function gridBlock(list, emptyMsg) {
-  if (!list.length) return '<div class="empty">' + esc(emptyMsg) + '</div>';
-  return '<div class="books bgrid">' + list.map(bgcard).join('') + '</div>';
+/* বইয়ের সারি: প্রচ্ছদ বামে, ডানে নাম/লেখক/ক্যাটাগরি/তথ্য */
+function brow(b, sub, right, act) {
+  const meta = sub != null ? '<span>' + sub + '</span>' : '<span>' + ic('eye') + fmtN(b.reads || 0) + '</span>' + (b.chapterCount ? '<span>' + (IC.book || '') + bn(b.chapterCount) + ' অধ্যায়</span>' : '');
+  return '<div class="brow" data-act="' + (act || 'book') + '" data-id="' + esc(b.id) + '"><div class="brv"><img src="' + esc(b.cover) + '" alt="' + esc(b.title) + '" loading="lazy" decoding="async"></div>' +
+    '<div class="brb"><div class="brt">' + esc(b.title) + '</div><div class="bra">' + esc(b.author || '') + (b.author ? VER : '') + '</div>' + ((sub == null && (b.cat || b.status)) ? '<div class="brg">' + esc([b.cat, b.status].filter(Boolean).join(' · ')) + '</div>' : '') + '<div class="brm">' + meta + '</div></div>' + (right ? '<div class="brr">' + right + '</div>' : '') + '</div>';
 }
+function rowsBlock(list, emptyMsg) {
+  if (!list.length) return '<div class="empty">' + esc(emptyMsg) + '</div>';
+  const sv = getSaved();
+  return '<div class="brows">' + list.map((b) => brow(b, null, '<button class="bgb' + (sv.indexOf(b.id) >= 0 ? ' on' : '') + '" data-act="fav-q" data-id="' + esc(b.id) + '" aria-label="বুকমার্ক">' + (IC.save || '') + '</button>')).join('') + '</div>';
+}
+function gridBlock(list, emptyMsg) { return rowsBlock(list, emptyMsg); }
 
 function featFx(rail) { /* স্মুথ স্লাইডের জন্য কোনো স্কেল/ঝাঁকুনি নেই */ }
 let featAnim = 0;
@@ -4732,7 +4810,7 @@ let featTouchUntil = 0;
 ['touchstart', 'pointerdown', 'wheel'].forEach((ev) => document.addEventListener(ev, (e) => { try { if (e.target && e.target.closest && e.target.closest('#featuredRail')) featTouchUntil = Date.now() + 4000; } catch (x) { /* ignore */ } }, { passive: true, capture: true }));
 setInterval(() => {
   try {
-    const r = document.getElementById('featuredRail'); if (!r || document.hidden || r.children.length < 2 || !r.offsetParent) return;
+    const r = document.getElementById('featuredRail'); if (!r || document.hidden || r.children.length < 2 || !r.offsetParent) return; const aw = document.getElementById('admWrap'); if (aw && aw.classList.contains('on')) return; /* অ্যাডমিন প্যানেল খোলা থাকলে নিচের অ্যাপ থামে */
     if (store.get('jp_noanim', false) === true || Date.now() < featTouchUntil || Date.now() < pauseAutoUntil) return;
     const ci = featCur(r); featGo(r, ci >= r.children.length - 1 ? 0 : ci + 1);
   } catch (e) { /* ignore */ }
@@ -4776,7 +4854,7 @@ function drawSearch() {
   let h = '';
   if (au.length) h += '<div class="srbk"><b>লেখক</b></div><div class="sarail">' + au.map((a) => '<button class="sau" data-s="author" data-k="' + esc(a.k) + '" aria-label="লেখক ' + esc(a.n) + '"><span class="sav big" data-aid="' + esc(a.id) + '">' + avInit(a.n) + '</span><span class="nm" data-pn="' + esc(a.id) + '">' + esc(a.n) + '</span></button>').join('') + '</div>';
   if (cats.length > 1) h += '<div class="srcats">' + ['সব'].concat(cats).map((c) => '<button class="chip' + (c === srCat ? ' on' : '') + '" data-s="sr-cat" data-v="' + esc(c) + '">' + esc(c) + '</button>').join('') + '</div>';
-  h += '<div class="srbk"><b>বইসমূহ</b><small>(' + bn(L.length) + ' টি বই)</small></div>' + booksBlock(L, 'মিলে যাওয়া বই পাওয়া যায়নি।');
+  h += '<div class="srbk"><b>বইসমূহ</b><small>(' + bn(L.length) + ' টি বই)</small></div>' + rowsBlock(L, 'মিলে যাওয়া বই পাওয়া যায়নি।');
   box.innerHTML = h; fillIcons(box); fillListAv();
 }
 function addHistory(q) { const h = store.get('jp_sh', []).filter((x) => x !== q); h.unshift(q); store.set('jp_sh', h.slice(0, 8)); }
@@ -5502,7 +5580,7 @@ function cxFiltered() {
   return l.sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 function cxFltHtml() { return CX_FLT.map((f) => '<button data-cx="flt" data-v="' + f[0] + '" class="' + (cxFlt === f[0] ? 'on' : '') + '">' + f[1] + '</button>').join(''); }
-function coverUri(b) { const tt = String((b && b.title) || '').slice(0, 24).replace(/[<>&]/g, ''); const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#de4f5b"/><stop offset="1" stop-color="#3f3331"/></linearGradient></defs><rect width="300" height="420" fill="url(#g)"/><text x="150" y="215" text-anchor="middle" fill="#fff" font-size="30" font-family="sans-serif">' + tt + '</text></svg>'; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+function coverUri(b) { if (window.LOGO_URI) return window.LOGO_URI; const tt = String((b && b.title) || '').slice(0, 24).replace(/[<>&]/g, ''); const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#de4f5b"/><stop offset="1" stop-color="#3f3331"/></linearGradient></defs><rect width="300" height="420" fill="url(#g)"/><text x="150" y="215" text-anchor="middle" fill="#fff" font-size="30" font-family="sans-serif">' + tt + '</text></svg>'; return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
 function bkMeta(id) { try { return getCache()[id] || (db && db.books.find((b) => String(b.id) === String(id))) || null; } catch (e) { return null; } }
 function cxElig() {
   const ids = {}; Object.keys(getDone()).forEach((k) => { ids[k] = 1; }); Object.keys(getCP()).forEach((k) => { ids[k] = 1; }); const out = [];
@@ -5784,6 +5862,9 @@ function adInit() { try { if (adsOK()) window.AppMintAds.load('interstitial'); }
 /* ---------- লাইব্রেরি ---------- */
 const fmtSize = (n) => (n >= 1048576 ? bn((n / 1048576).toFixed(1)) + ' MB' : bn(Math.max(1, Math.round(n / 1024))) + ' KB');
 function libItem(b, sub, right, act) {
+  return brow(b, sub, right, act);
+}
+function libItemOld(b, sub, right, act) {
   return '<div class="lib-item"><div class="cover" data-act="' + act + '" data-id="' + esc(b.id) + '"><img src="' + esc(b.cover) + '" alt=""></div>' +
     '<div class="li" data-act="' + act + '" data-id="' + esc(b.id) + '"><div class="lt">' + esc(b.title) + '</div><div class="ls">' + esc(b.author) + '</div><div class="ls">' + sub + '</div></div>' + (right ? '<div class="lr">' + right + '</div>' : '') + '</div>';
 }
