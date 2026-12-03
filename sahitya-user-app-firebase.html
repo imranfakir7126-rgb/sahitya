@@ -2377,6 +2377,26 @@ body.bookpg .hdr .icon-btn{background:transparent!important;border:0!important;b
 .m2em{padding:16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);text-align:center;font-size:14px}
 .m2h{margin:22px 0 10px;font-size:19px;font-weight:800;color:var(--text)}
 .m2rows{padding:4px 12px!important}
+.m2ic{display:flex;gap:10px}
+.m2who.c{flex-direction:column;align-items:center;text-align:center;gap:6px;margin-bottom:18px}
+.m2who.c .m2av{width:104px;height:104px;flex:0 0 104px;font-size:46px}
+.m2who.c h2{margin:6px 0 0;font-size:24px;color:var(--text)}.m2who.c p{margin:0;color:var(--muted);font-size:14px}
+.m2who.c .m2ed{margin-top:8px;padding:10px 26px;background:var(--pur);border-color:var(--pur);color:#fff;font-weight:700}
+.m2tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m2t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:0 8px 18px -14px rgba(0,0,0,.45)}
+.m2t span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--pill);color:var(--pur)}.m2t span svg{width:22px;height:22px}
+.m2t b{font-size:12.5px;line-height:1.25;text-align:center}
+.sup{display:flex;flex-direction:column;gap:10px}
+.supbox{height:calc(100dvh - 200px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
+.supb{max-width:78%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.supb.u{align-self:flex-end;background:var(--pur);color:#fff;border-bottom-right-radius:4px}
+.supb.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
+.supb em{display:block;font-style:normal;font-weight:700;font-size:12px;color:var(--pur);margin-bottom:2px}
+.supb small{display:block;font-size:10.5px;opacity:.7;margin-top:3px}
+.supin{display:flex;gap:8px;align-items:flex-end}
+.supin textarea{flex:1;min-height:46px;max-height:120px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 14px;font:inherit;resize:none}
+.supsn{height:46px;padding:0 16px;border-radius:16px;background:var(--pur);color:#fff;font-weight:700;border:0}
+.supem{margin:auto;color:var(--muted);text-align:center;padding:20px;line-height:1.7}
 .m2acc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m2acc button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--pur);font-weight:700;font-size:14px;padding:8px}.m2acc svg{width:18px;height:18px}
 
@@ -3459,6 +3479,43 @@ async function viewMsgTab() {
   return hd('<button class="icon-btn wbell" data-act="go" data-href="/w/notif" aria-label="নোটিফিকেশন">' + WI.bell + '<i class="wbdg" data-k="req"></i></button>') + '<main class="page">' + await (async () => { try { return await wInboxBody(); } catch (e) { return '<div class="wgate" style="padding:40px 10px;text-align:center"><p>মেসেজ লোড হয়নি। আবার চেষ্টা করুন।</p><button class="btn pur" data-act="go" data-href="/msg">আবার চেষ্টা করুন</button></div>'; } })() + '</main>';
 }
 
+/* ---------- লাইভ চ্যাট সাপোর্ট (পাঠক ↔ অ্যাডমিন) ---------- */
+let supUn = null;
+function supStop() { try { if (supUn) supUn(); } catch (e) { /* ignore */ } supUn = null; }
+async function viewSupport() {
+  setTimeout(() => supInit(0), 60);
+  return headerPage('লাইভ চ্যাট সাপোর্ট', true) + '<main class="page sup"><div class="supbox" id="supBox"><div class="supem">লোড হচ্ছে…</div></div>' +
+    '<div class="supin"><textarea id="supTx" rows="1" maxlength="1000" placeholder="আপনার মেসেজ লিখুন…"></textarea><button id="supSend" class="supsn" data-sup="send">Send message</button></div></main>';
+}
+function supDraw(list) {
+  const box = document.getElementById('supBox'); if (!box) return;
+  const tm = (t) => { const d = new Date(t || Date.now()); return bn(d.getHours() % 12 || 12) + ':' + bn(String(d.getMinutes()).padStart(2, '0')) + (d.getHours() >= 12 ? ' PM' : ' AM'); };
+  box.innerHTML = list.length ? list.map((m) => '<div class="supb ' + (m.from === 'a' ? 'a' : 'u') + '">' + (m.from === 'a' ? '<em>সাপোর্ট</em>' : '') + esc(m.text || '') + '<small>' + tm(m.at) + '</small></div>').join('') : '<div class="supem">আপনার মেসেজ এখানে দেখা যাবে। নিচে লিখে Send message চাপুন, সাপোর্ট টিম উত্তর দেবে।</div>';
+  box.scrollTop = box.scrollHeight;
+}
+async function supInit(n) {
+  const box = document.getElementById('supBox'); if (!box) { if (n < 20) setTimeout(() => supInit(n + 1), 80); return; }
+  supStop();
+  const f = await cxFs(); if (!f || !cxMe) { box.innerHTML = '<div class="supem">ইন্টারনেট সংযোগ নেই' + cxWhy() + '</div>'; return; }
+  const uid = cxMe;
+  supUn = f.collection('support/' + uid + '/msgs').orderBy('at').limitToLast(100).onSnapshot((s) => { supDraw(s.docs.map((d) => Object.assign({ id: d.id }, d.data()))); },
+    (e) => { const b = document.getElementById('supBox'); if (b) b.innerHTML = '<div class="supem">মেসেজ লোড হয়নি' + esc(cxWhy(e)) + '</div>'; });
+}
+let supBusy = false;
+async function supSend() {
+  const tx = document.getElementById('supTx'), btn = document.getElementById('supSend'); if (!tx || supBusy) return;
+  const text = (tx.value || '').trim(); if (!text) return;
+  const f = await cxFs(); if (!f || !cxMe) return toast('ইন্টারনেট সংযোগ নেই');
+  supBusy = true; if (btn) btn.disabled = true; const a = getAcct(), now = Date.now();
+  try {
+    await f.collection('support/' + cxMe + '/msgs').add({ from: 'u', text, at: now });
+    await f.doc('support/' + cxMe).set({ uid: cxMe, name: a ? a.name : 'অতিথি পাঠক', last: text.slice(0, 80), lastAt: now, lastFrom: 'u', unreadA: true }, { merge: true });
+    tx.value = '';
+  } catch (e) { toast('পাঠানো যায়নি' + cxWhy(e)); }
+  supBusy = false; if (btn) btn.disabled = false;
+}
+document.addEventListener('click', (e) => { const t = e.target.closest ? e.target.closest('[data-sup="send"]') : null; if (t) supSend(); });
+
 const XI = {
   pin: P('<path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/>'), user: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'), trash: P('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
   block: P('<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'), pal: P('<path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'),
@@ -3795,7 +3852,7 @@ async function wMonet(D) {
     '<div class="vr"><label>আপনার ভিউ, ফলোয়ার ও লাইকের স্ক্রিনশট *</label><div id="wmShotBox" class="wmshot">ছবি দেওয়া হয়নি</div><label class="wbtn ghost" style="display:block;text-align:center;margin-top:8px;cursor:pointer">ছবি বাছাই করুন<input id="wmShotF" type="file" accept="image/*" hidden></label></div>' +
     '<textarea id="wm-note" maxlength="300" placeholder="অ্যাডমিনকে কিছু জানাতে চাইলে লিখুন (ঐচ্ছিক)"></textarea><button class="wbtn" style="margin-top:10px" data-w="mon-send">মনিটাইজেশনের আবেদন জমা দিন</button>';
   else h += '<div class="vr" style="color:var(--muted)">শর্ত পূরণ হলে এখানে আবেদনের ফর্ম আসবে।</div>';
-  return h + '<button class="wbtn ghost" style="margin-top:10px;display:block;width:100%" data-act="wa">হোয়াটসঅ্যাপে অ্যাডমিনের সাথে যোগাযোগ করুন</button></div>';
+  return h + '<button class="wbtn ghost" style="margin-top:10px;display:block;width:100%" data-act="go" data-href="/support">লাইভ চ্যাটে অ্যাডমিনের সাথে যোগাযোগ করুন</button></div>';
 }
 async function wVip(D) {
   let rq = null; try { const a = await WR.fs.doc('authors/' + WR.user.uid).get(); if (a.exists) WR.prof.vip = a.data().vip === true; const r = await WR.fs.doc('vipreqs/' + WR.user.uid).get(); rq = r.exists ? r.data() : null; } catch (e) { /* ignore */ }
@@ -4490,7 +4547,7 @@ document.addEventListener('click', (e) => {
 async function route() {
   try { hlClose(); } catch (e) { /* ignore */ }
   const token = ++renderToken;
-  clearAuto(); speakStop(); wakeOff(); closeSheet(); closeDrawer();
+  clearAuto(); supStop(); speakStop(); wakeOff(); closeSheet(); closeDrawer();
   const { seg, params } = parseHash();
   const page = seg[0] || 'home';
   if ((page === 'quiz' && !FLG('quiz')) || (page === 'msg' && !FLG('chat')) || (page === 'w' && !FLG('writer'))) { toast('এই ফিচারটি এখন বন্ধ আছে'); nav('/', true); return; }
@@ -4508,6 +4565,7 @@ async function route() {
     if (page === 'home') { loadingView(); html = await viewHome(); }
     else if (page === 'community') { loadingView(); html = await viewCommunity(); }
     else if (page === 'msg') { loadingView(); html = await viewMsgTab(); }
+    else if (page === 'support') { html = await viewSupport(); }
     else if (page === 'blocked') { loadingView(); html = await viewBlocked(); }
     else if (page === 'myposts') { html = viewMyPosts(); }
     else if (page === 'saved') { html = viewSaved(); }
@@ -5507,9 +5565,7 @@ async function viewContact() {
   const st = await api('/settings');
   const links = Array.isArray(st.links) ? st.links.filter((l) => l && /^https?:\/\//.test(l.u || '')) : [];
   const ic = { facebook: 'ফ', youtube: '▶', tiktok: '♪', telegram: '✈', instagram: '◎', whatsapp: '✆', other: '↗' };
-  const wa = st.whatsapp ? '<div class="info-card center"><div>আমাদের সঙ্গে হোয়াটসঅ্যাপে যোগাযোগ করুন</div><div class="wa-num">' + esc(bn(st.whatsapp)) + '</div>' +
-    '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn wa" href="' + esc(waLink(st.whatsapp)) + '" target="_blank" rel="noopener">হোয়াটসঅ্যাপে মেসেজ করুন</a>' +
-    '<button class="btn ghost" data-act="copy" data-v="' + esc(st.whatsapp) + '">নম্বর কপি করুন</button></div></div>' : '';
+  const wa = '<div class="info-card center"><div>আমাদের সাপোর্ট টিমের সঙ্গে সরাসরি কথা বলুন</div><button class="btn" data-act="go" data-href="/support">লাইভ চ্যাট করুন</button></div>';
   const soc = links.length ? '<div class="info-card"><b>আমাদের সঙ্গে থাকুন</b><div class="soc-list">' + links.map((l) => '<a class="soc-row" href="' + esc(l.u) + '" target="_blank" rel="noopener"><i>' + (ic[l.t] || ic.other) + '</i><span>' + esc(l.n || l.u) + '</span><em>›</em></a>').join('') + '</div></div>' : '';
   return headerPage('যোগাযোগ করুন', true) + '<main class="page">' + wa + soc + (wa || soc ? '' : '<div class="info-card center">এখনো কোনো যোগাযোগের মাধ্যম যোগ করা হয়নি।</div>') + '</main>';
 }
@@ -6083,28 +6139,21 @@ async function viewPrivacy() {
     sec('১০. যোগাযোগ', 'গোপনীয়তা নিয়ে কোনো প্রশ্ন বা অভিযোগ থাকলে মেনুর “যোগাযোগ করুন” থেকে হোয়াটসঅ্যাপে জানান।') + '</main>';
 }
 function viewMe() {
-  const a = getAcct(); const t = store.get('jp_time', {}); t[secsKey] = secs;
-  let tot = 0; Object.keys(t).forEach((k) => { tot += t[k] || 0; });
-  let fin = 0; try { const dn = getDone(); Object.keys(dn).forEach((id) => { fin += Object.keys(dn[id] || {}).filter((n) => dn[id][n]).length; }); } catch (e) { /* ignore */ }
-  const fol = Object.keys(getFollow()).length; const cache = getCache();
+  const a = getAcct(); const cache = getCache();
   const ICO = (p) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
-  const stat = (c, ic, v, l) => '<div class="m2s"><i class="' + c + '">' + ICO(ic) + '</i><b>' + v + '</b><small>' + l + '</small></div>';
   const rail = (ids) => '<div class="rail">' + ids.map((i) => cache[i]).filter(Boolean).slice(0, 8).map((b) => CARD(b)).join('') + '</div>';
   const hist = store.get('jp_hist', []).map((x) => x.id).filter((i) => cache[i]);
   const dl = getDl(); const dlIds = Object.keys(dl).filter((i) => Object.keys(dl[i] || {}).length && cache[i]);
-  const fav = getSaved().filter((i) => cache[i]);
-  const sec = (ic, tt, n, href, body) => '<section class="m2sec"><div class="m2sh"><span class="m2si">' + ICO(ic) + '</span><h3>' + tt + (n ? ' <em>' + bn(n) + '</em>' : '') + '</h3>' + (href ? '<button class="more" data-act="go" data-href="' + href + '">সব দেখুন ›</button>' : '') + '</div>' + body + '</section>';
+  const sec = (tt, href, body) => '<section class="m2sec"><div class="m2sh"><h3>' + tt + '</h3><button class="more" data-act="go" data-href="' + href + '">সব দেখুন ›</button></div>' + body + '</section>';
+  const tile = (ic, l, href) => '<button class="m2t" data-act="go" data-href="' + href + '"><span>' + ic + '</span><b>' + l + '</b></button>';
   const nm = a ? a.name : 'অতিথি পাঠক';
-  return '<main class="page me2"><div class="m2top"><h1>আমার</h1><button class="m2gear" data-act="go" data-href="/profile" aria-label="সেটিংস">' + IC.gear + '</button></div>' +
-    '<div class="m2who"><div class="m2av">' + esc(Array.from(nm)[0]) + '</div><div class="m2nm"><h2>' + esc(nm) + '</h2><p>' + (a ? 'নীল চিরকুটের পাঠক' : 'প্রোফাইল তৈরি করে শুরু করুন') + '</p></div><button class="m2ed" data-act="acct-open" data-v="' + (a ? 'edit' : 'new') + '">' + (a ? 'সম্পাদনা' : 'তৈরি করুন') + '</button></div>' +
-    '<div class="m2st">' + stat('c1', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '<span id="todayTime">' + fmtTime(tot) + '</span>', 'পড়ার সময়') + stat('c2', '<path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1z"/><path d="M12 6v14"/>', bn(fin), 'পর্ব শেষ') + stat('c3', '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/>', bn(streakInfo()), 'দিনের স্ট্রিক') + stat('c4', '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5"/><path d="M16 5a3 3 0 0 1 0 6M18 14.5c2 .6 3 2.3 3 5.5"/>', bn(fol), 'ফলো করছেন') + '</div>' +
-    '<button class="m2cm" data-act="go" data-href="/community"><span class="m2si">' + IC.chat + '</span><span class="m2cmt"><b>আমার কমিউনিটি</b><small>পোস্ট, ইনবক্স ও সেভ করা পোস্ট</small></span><i>›</i></button>' +
-    '<div class="m2qa"><button data-act="go" data-href="/community"><span>' + IC.pen + '</span>আমার পোস্ট</button><button data-act="go" data-href="/saved"><span>' + IC.save + '</span>সেভ করা</button><button data-act="go" data-href="/notices"><span>' + IC.bell + '</span>নোটিফিকেশন</button></div>' +
-    sec('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'সম্প্রতি পড়া', hist.length, '/lib?tab=hist', hist.length ? rail(hist) : '<div class="m2em">এখনো কোনো বই পড়া হয়নি</div>') +
-    sec('<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>', 'ডাউনলোড', dlIds.length, '/lib?tab=dl', dlIds.length ? rail(dlIds) : '<div class="m2em">কোনো ডাউনলোড নেই</div>') +
-    sec('<path d="M7 4h10v17l-5-4-5 4z"/>', 'ফেভারিট', fav.length, '/lib?tab=bm', fav.length ? rail(fav) : '<div class="m2em">বইয়ের পাতায় বুকমার্ক চাপলে এখানে জমা হবে</div>') +
-    '<div class="m2h">আমার নীল চিরকুট</div><div class="pcard m2rows">' + mrow('user', 'ফলো করা লেখক', '', '', 'data-act="go" data-href="/following"') + mrow('chat', 'আমার সকল মন্তব্য', '', '', 'data-act="go" data-href="/mycomments"') + mrow('pen', 'লেখক প্যানেল', 'লেখক হিসেবে আবেদন বা গল্প লিখুন', '', 'data-act="go" data-href="/w"') + mrow('gear', 'সেটিংস', '', '', 'data-act="go" data-href="/profile"') + '</div>' +
-    (a ? '<div class="m2h">অ্যাকাউন্ট</div><div class="m2acc"><button class="m2del" data-act="acct-del">' + IC.trash + 'অ্যাকাউন্ট মুছে ফেলুন</button><button class="m2out" data-act="acct-logout">' + IC.user + 'লগ আউট</button></div>' : '') + '</main>';
+  return '<main class="page me2"><div class="m2top"><h1>আমার</h1><div class="m2ic"><button class="m2gear" data-act="go" data-href="/notices" aria-label="নোটিফিকেশন">' + IC.bell + '</button><button class="m2gear" data-act="go" data-href="/profile" aria-label="সেটিংস">' + IC.gear + '</button></div></div>' +
+    '<div class="m2who c"><div class="m2av">' + esc(Array.from(nm)[0]) + '</div><h2>' + esc(nm) + '</h2><p>' + (a ? 'নীল চিরকুটের পাঠক' : 'প্রোফাইল তৈরি করে শুরু করুন') + '</p><button class="m2ed" data-act="acct-open" data-v="' + (a ? 'edit' : 'new') + '">' + (a ? 'আপডেট করুন' : 'তৈরি করুন') + '</button></div>' +
+    '<div class="m2tl">' + tile(IC.save, 'সেভ পোস্ট', '/saved') + tile(ICO('<path d="M7 4h10v17l-5-4-5 4z"/>'), 'সেভ বুকস', '/lib?tab=bm') + tile(ICO('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5"/><path d="M16 5a3 3 0 0 1 0 6M18 14.5c2 .6 3 2.3 3 5.5"/>'), 'মাই কমিউনিটি', '/community') + tile(IC.pen, 'রাইটার প্যানেল', '/w') + tile(IC.chat, 'লাইভ চ্যাট সাপোর্ট', '/support') + '</div>' +
+    sec('এইমাত্র পড়া বই', '/lib?tab=hist', hist.length ? rail(hist) : '<div class="m2em">এখনো কোনো বই পড়া হয়নি</div>') +
+    sec('ডাউনলোড করা বই', '/lib?tab=dl', dlIds.length ? rail(dlIds) : '<div class="m2em">কোনো ডাউনলোড নেই</div>') +
+    '<div class="m2h">আমার নীল চিরকুট</div><div class="pcard m2rows">' + mrow('user', 'ফলো করা লেখক', '', '', 'data-act="go" data-href="/following"') + mrow('chat', 'আমার সকল মন্তব্য', '', '', 'data-act="go" data-href="/mycomments"') + '</div>' +
+    (a ? '<div class="m2acc"><button class="m2del" data-act="acct-del">' + IC.trash + 'অ্যাকাউন্ট ডিলিট</button><button class="m2out" data-act="acct-logout">' + IC.user + 'লগআউট</button></div>' : '') + '</main>';
 }
 function viewProfile() {
   const a = getAcct(); const t = store.get('jp_time', {}); t[secsKey] = secs;
@@ -6149,7 +6198,7 @@ function viewProfile() {
     '<section class="sx"><h4 class="sxh"><i></i>অন্যান্য</h4>' +
     mrow('info', 'অ্যাপ সম্পর্কে', '', '', 'data-act="go" data-href="/about"') + mrow('chat', 'যোগাযোগ করুন', '', '', 'data-act="go" data-href="/contact"') + mrow('info', 'প্রাইভেসি পলিসি', '', '', 'data-act="go" data-href="/privacy"') + mrow('pen', 'লেখার নিয়মাবলি', '', '', 'data-act="go" data-href="/w/rules"') +
     '<div class="ver"><span>ভার্সন</span><span>' + bn('1.0') + '</span></div></section>' +
-    '<div class="center" style="margin-top:14px;font-weight:600">আমাদের সাথে যুক্ত থাকুন</div><div class="social"><button class="icon-btn" style="background:#1fa855;color:#fff;width:48px;height:48px" data-act="wa" aria-label="হোয়াটসঅ্যাপ">' + IC.wa + '</button></div></main>';
+    '<div class="center" style="margin-top:14px;font-weight:600">আমাদের সাথে যুক্ত থাকুন</div><div class="social"><button class="icon-btn" style="background:var(--pur);color:#fff;width:48px;height:48px" data-act="go" data-href="/support" aria-label="লাইভ চ্যাট">' + IC.chat + '</button></div></main>';
 }
 function themeSheet() {
   const th = curTheme(), cur = palById(store.get('jp_pal', 'default')); const ms = store.get('jp_theme', 'dark') === 'grey' ? 'dark' : store.get('jp_theme', 'dark');
