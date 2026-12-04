@@ -974,6 +974,17 @@ body.wdark .wnav{background:#0f1428;border-color:#252c52}
 .asrch{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 14px;margin-bottom:14px}
 .asrch svg{width:22px;height:22px;flex:0 0 22px;color:var(--muted)}.asrch input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0;min-width:0}
 .arow .abio{display:block;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+
+.wz .wzor{display:flex;align-items:center;gap:10px;margin:2px 0 14px;color:var(--muted);font-size:13.5px}.wz .wzor:before,.wz .wzor:after{content:"";flex:1;height:1px;background:var(--line)}
+.wz .wzin{margin-bottom:12px}.wz [hidden]{display:none!important}
+.wz h2{font-size:22px}
+
+.wz #wzAv{width:130px;height:130px;border-radius:50%;border:2px dashed var(--g2,var(--wa));background:var(--card);display:grid;place-items:center;overflow:hidden;margin:0 auto}
+.wz #wzAv img{width:100%;height:100%;object-fit:cover}
+.wz .wzbd select{width:100%;min-width:0;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px;padding:0 8px}
+.wz .wzbd{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);margin-bottom:6px}
+.wz .wzgs{margin-bottom:6px}.wz .wzg{padding:12px 4px}.wz .wzg>svg{width:30px;height:30px}
+.wz h3{margin:14px 0 8px;font-size:15px}
 </style>
 
 <style id="jp-v3">
@@ -2383,21 +2394,84 @@ body.bookpg .hdr .icon-btn{background:transparent!important;border:0!important;b
 .m2who.c .m2av{width:104px;height:104px;flex:0 0 104px;font-size:46px}
 .m2who.c h2{margin:6px 0 0;font-size:24px;color:var(--text)}.m2who.c p{margin:0;color:var(--muted);font-size:14px}
 .m2who.c .m2ed{margin-top:8px;padding:10px 26px;background:var(--pur);border-color:var(--pur);color:#fff;font-weight:700}
-.m2tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.m2t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 6px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:0 8px 18px -14px rgba(0,0,0,.45)}
-.m2t span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--pill);color:var(--pur)}.m2t span svg{width:22px;height:22px}
-.m2t b{font-size:12.5px;line-height:1.25;text-align:center}
-.sup{display:flex;flex-direction:column;gap:10px}
-.supbox{height:calc(100dvh - 200px);min-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px}
-.supb{max-width:78%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
-.supb.u{align-self:flex-end;background:var(--pur);color:#fff;border-bottom-right-radius:4px}
-.supb.a{align-self:flex-start;background:var(--card);border:1px solid var(--line);color:var(--text);border-bottom-left-radius:4px}
-.supb em{display:block;font-style:normal;font-weight:700;font-size:12px;color:var(--pur);margin-bottom:2px}
-.supb small{display:block;font-size:10.5px;opacity:.7;margin-top:3px}
-.supin{display:flex;gap:8px;align-items:flex-end}
-.supin textarea{flex:1;min-height:46px;max-height:120px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 14px;font:inherit;resize:none}
-.supsn{height:46px;padding:0 16px;border-radius:16px;background:var(--pur);color:#fff;font-weight:700;border:0}
-.supem{margin:auto;color:var(--muted);text-align:center;padding:20px;line-height:1.7}
+.m2tl{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.m2t{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:10px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:0 8px 18px -14px rgba(0,0,0,.45)}
+.m2t span{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--pill);color:var(--pur)}.m2t span svg{width:20px;height:20px}
+.m2t b{font-size:10.5px;line-height:1.2;text-align:center}
+.spw{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:#fff;color:#0b1b3d}
+.sph{display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 16px;background:linear-gradient(180deg,#1a63f0,#0b3fc4);color:#fff;border-radius:0 0 22px 22px}
+.spdot{width:14px;height:14px;border-radius:50%;background:#52e04a;box-shadow:0 0 0 3px rgba(82,224,74,.3)}
+.spti{flex:1;min-width:0}.spti b{display:block;font-size:20px}.spti small{font-size:14px;opacity:.95}
+.spsep{width:1px;height:38px;background:rgba(255,255,255,.55)}.spx{background:none;border:0;width:40px;height:40px;display:grid;place-items:center}.spx svg{width:26px;height:26px}
+.spb{flex:1;min-height:0;display:flex;flex-direction:column;padding:12px 14px calc(env(safe-area-inset-bottom,0px) + 12px)}
+.supbox{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:4px 0 8px}
+.spr{display:flex;align-items:flex-end;gap:10px;margin-top:10px}.spr.u{justify-content:flex-end}
+.spav{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#0b43d0;display:grid;place-items:center}.spav svg{width:24px;height:24px}
+.spbub{max-width:72%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.spbub.u{background:#cfe0ff;color:#0b1b3d;border-bottom-right-radius:6px}.spbub.a{background:#eceef7;color:#0b1b3d;border-bottom-left-radius:6px}
+.spbub em{display:inline-block;font-style:normal;font-weight:700;font-size:13px;background:#0b43d0;color:#fff;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.sptm{font-size:12.5px;color:#6b7390;display:flex;align-items:center;gap:4px}.sptm.u{justify-content:flex-end;margin-right:52px}.sptm.a{margin-left:52px}
+.spask{margin:auto 0;background:#e4ecfd;border-radius:22px;text-align:center;padding:22px 14px}.spask b{display:block;font-size:26px;color:#0a1a4a;margin-bottom:6px}.spask span{display:flex;align-items:center;justify-content:center;gap:10px;font-size:18px;color:#1d2b52}.spask i{flex:0 0 36px;height:2px;background:#9fbaf0}
+.supin{display:flex;gap:10px;align-items:flex-end;margin-top:6px}
+.spinp{flex:1;display:flex;align-items:center;gap:10px;border:1.5px solid #c9cfe3;border-radius:22px;padding:6px 14px;background:#fff}.spinp span svg{width:30px;height:30px}
+.spinp textarea{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;min-height:44px;max-height:120px;resize:none;color:#0b1b3d;padding:10px 0}
+.supsn{height:56px;padding:0 22px;border-radius:20px;border:0;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1d8bff,#0a35d8);box-shadow:0 8px 18px -8px rgba(10,53,216,.7)}.supsn svg{width:24px;height:24px}
+.supem{margin:auto;color:#6b7390;text-align:center;padding:20px;line-height:1.7}
+.spinp{min-width:0}.spinp textarea{min-width:0;width:100%}.supsn{flex:0 0 auto;padding:0 16px;font-size:17px}.supin{width:100%;box-sizing:border-box}.spb{box-sizing:border-box;width:100%}
+.bk2h .hdr-row{align-items:center}.bk2id{flex:1;min-width:0;text-align:left!important;color:var(--muted);font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bk2id span{color:var(--text)}
+.bk2au{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--pur);max-width:88px;margin-left:4px;padding:0}
+.bk2ava{width:50px;height:50px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--pill);border:2px solid var(--line);font-weight:800;color:var(--text)}.bk2ava img{width:100%;height:100%;object-fit:cover}
+.bk2au small{font-size:11px;line-height:1.2;text-align:center;max-width:88px}
+.bk2hero{position:relative;border-radius:22px;overflow:hidden;margin:8px 0 0;padding:20px 14px;background:#1b1618}
+.bk2bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(14px) brightness(.45);transform:scale(1.1)}
+.bk2row{position:relative;display:flex;gap:14px;align-items:center}
+.bk2row .cover{flex:0 0 36%;width:36%;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.bk2di{flex:1;min-width:0;color:#fff}.bk2di h1{margin:0 0 8px;font-size:28px;line-height:1.2;color:#fff}
+.bk2chips{display:flex;flex-wrap:wrap;gap:6px}.bk2chips span{padding:5px 11px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff}
+.bk2di p{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#f0ebe6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.bk2acts{display:flex;justify-content:space-between;margin:16px 0 0}
+.bk2a{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);padding:4px 0}
+.bk2a svg{width:34px;height:34px}.bk2a em{font-style:normal;font-size:13.5px}.bk2a b{font-size:14px;color:var(--text);min-height:18px}
+.bk2a.on{color:var(--pur)}.bk2a.on svg{fill:currentColor}.bk2a.bk2fav.on{color:#f4c430}
+.bk2v{text-align:right;color:var(--muted);margin:6px 4px 0;font-size:14px;display:flex;justify-content:flex-end;align-items:center;gap:6px}.bk2v b{font-weight:600}
+.bk2btns{display:flex;gap:12px;margin:14px 0 0}
+.bk2btns button{flex:1;height:54px;border-radius:14px;border:0;color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.bk2btns svg{width:22px;height:22px}.bk2rd{background:var(--pur)}.bk2dl{background:#1f8f9c}
+.bk2dl .dlf{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.28);width:0}.bk2dl .dlt{position:relative;display:flex;align-items:center;gap:8px}
+.bk2toc{padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.bk2th{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}.bk2th h3{margin:0;font-size:26px;color:var(--text)}
+.bk2f{display:flex;gap:6px}.bk2f button{padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;font-weight:600}.bk2f button.on{background:var(--pur);color:#fff;border-color:var(--pur)}
+.bk2toc .chlist{display:flex;flex-direction:column;gap:9px}
+.bk2toc .ch{display:flex;align-items:center;gap:8px;min-height:58px;padding:0 10px 0 16px;border-radius:14px;background:var(--card);border:1px solid transparent;color:var(--text)}
+.bk2toc .ch.rd{border-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+.bk2toc .chm{flex:1;min-width:0;text-align:left;background:none;border:0;color:var(--text);font-size:19px;padding:12px 0;display:flex;align-items:baseline;gap:8px}.bk2toc .chm b{font-weight:700}
+.bk2toc .chm small{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk2bd{padding:4px 12px;border-radius:999px;background:#1d5c3a;color:#bff0d0;font-size:13px;font-weight:700;white-space:nowrap}.bk2bd.fn{background:var(--pill);color:var(--muted)}
+.bk2toc .chdl{width:40px;height:40px;flex:0 0 40px;background:none;border:0;color:var(--text);display:grid;place-items:center}.bk2toc .chdl svg{width:24px;height:24px}.bk2toc .chdl.done{color:var(--pur)}
+.bk2more{width:100%;margin-top:10px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-weight:700}
+.bk2h{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;backdrop-filter:none!important;height:auto!important;padding:8px 10px 0!important}
+.bk2h .hdr-row{height:auto!important}.bk2id{white-space:nowrap!important;font-size:13px!important}
+.bk2a.bk2fav svg{display:block!important;width:34px!important;height:34px!important}
+html body.bookpg .hdr.bk2h{background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body.bookpg .hdr.bk2h .icon-btn,html body.bookpg .hdr.bk2h .hdr-title{color:var(--text)!important}
+html body.bookpg,html body.bookpg .app{background:var(--bg)!important}
+.mctabs{display:flex;background:var(--card);border-radius:14px;overflow:hidden;margin:4px 0 14px;border:1px solid var(--line)}
+.mctabs button{flex:1;padding:14px 6px;font-weight:700;font-size:15px;background:none;border:0;color:var(--muted);border-bottom:3px solid transparent}
+.mctabs button.on{color:var(--pur);border-bottom-color:var(--pur);background:var(--bg)}
+.mcwho{display:flex;align-items:center;gap:14px;margin:0 0 14px}.mcwho .m2av{width:64px;height:64px;flex:0 0 64px;font-size:28px}.mcwho b{display:block;font-size:20px;color:var(--text)}.mcwho small{color:var(--muted)}
+.mch{margin:14px 0 8px;font-size:17px;color:var(--text)}
+.mcc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.mcr{display:flex;gap:12px}.mccv{flex:0 0 62px;width:62px;height:88px;border-radius:8px;overflow:hidden;background:var(--pill)}.mccv img{width:100%;height:100%;object-fit:cover}
+.mcin{flex:1;min-width:0;color:var(--text)}.mcin b{font-size:17px;display:block}.mcin span{color:var(--muted);font-size:14px}.mcin p{margin:6px 0 4px;line-height:1.5;word-break:break-word}.mcin small{color:var(--muted)}
+.mcbt{display:flex;gap:10px;margin-top:12px}.mcbt button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--text);font-weight:700}.mcbt button.dl{color:#e5484d}.mcbt svg{width:18px;height:18px}
+.mcpost{width:100%;margin-top:10px;height:42px;border-radius:12px;border:0;background:var(--pur);color:#fff;font-weight:700}
+.mctx{width:100%;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px;font:inherit;margin:10px 0}
+.mced{display:flex;gap:10px;margin-top:10px}.mced button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;color:var(--text);font-weight:700}.mced button.dl{color:#e5484d}.mced svg{width:18px;height:18px}
+.cxrt{display:flex;align-items:center;gap:4px;margin:6px 0 2px}.cxrt button{background:none;border:0;font-size:28px;color:var(--muted);padding:0 2px}.cxrt button.on{color:#f4b400}.cxrt small{color:var(--muted);margin-right:6px}
+.cxsr{margin:2px 0 6px}
+.m2acc{grid-template-columns:1fr 1fr!important}
+.m2acc .m2del{border-color:var(--line);color:#e5484d}
+.glbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border-radius:12px;border:1px solid #dadce0;background:#fff;color:#3c4043;font-weight:700;font-size:15px;margin:8px 0 12px}
 .m2acc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .m2acc button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--pur);font-weight:700;font-size:14px;padding:8px}.m2acc svg{width:18px;height:18px}
 
@@ -2446,9 +2520,8 @@ var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(lg,30)}).obse
 <div id="mini" class="mini" hidden></div>
 <nav id="nav" class="nav" aria-label="প্রধান নেভিগেশন">
   <button data-act="go" data-href="/" data-nav="home"><span class="ico" data-i="home"></span><b>হোম</b></button>
+  <button data-act="go" data-href="/search" data-nav="search"><span class="ico" data-i="search"></span><b>সার্চ</b></button>
   <button data-act="go" data-href="/community" data-nav="community"><span class="ico" data-i="post"></span><b>পোস্ট</b></button>
-  <button data-act="go" data-href="/cat" data-nav="cat"><span class="ico" data-i="grid"></span><b>ক্যাটাগরি</b></button>
-  <button data-act="go" data-href="/msg" data-nav="msg"><span class="ico" data-i="chat"></span><b>মেসেজ</b></button>
   <button data-act="go" data-href="/me" data-nav="me"><span class="ico" data-i="user"></span><b>আমার</b></button>
 </nav>
 
@@ -3480,15 +3553,23 @@ async function viewMsgTab() {
 /* ---------- লাইভ চ্যাট সাপোর্ট (পাঠক ↔ অ্যাডমিন) ---------- */
 let supUn = null;
 function supStop() { try { if (supUn) supUn(); } catch (e) { /* ignore */ } supUn = null; }
+const SPU = '<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
+const SPH = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="#fff"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="#fff"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg>';
+const SPP = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>';
+const SPC = '<svg viewBox="0 0 24 24" fill="#8a8fa3"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><circle cx="8" cy="11" r="1.3" fill="#fff"/><circle cx="12" cy="11" r="1.3" fill="#fff"/><circle cx="16" cy="11" r="1.3" fill="#fff"/></svg>';
 async function viewSupport() {
   setTimeout(() => supInit(0), 60);
-  return headerPage('লাইভ চ্যাট সাপোর্ট', true) + '<main class="page sup"><div class="supbox" id="supBox"><div class="supem">লোড হচ্ছে…</div></div>' +
-    '<div class="supin"><textarea id="supTx" rows="1" maxlength="1000" placeholder="আপনার মেসেজ লিখুন…"></textarea><button id="supSend" class="supsn" data-sup="send">Send message</button></div></main>';
+  return '<div class="spw"><header class="sph"><i class="spdot"></i><div class="spti"><b>লাইভ চ্যাট অ্যাডমিন</b><small>এর সঙ্গে কথা বলুন।</small></div><span class="spsep"></span><button class="spx" data-act="back" aria-label="বন্ধ করুন"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header>' +
+    '<main class="spb"><div class="supbox" id="supBox"><div class="supem">লোড হচ্ছে…</div></div><div class="supin"><div class="spinp"><span>' + SPC + '</span><textarea id="supTx" rows="1" maxlength="1000" placeholder="এখানে আপনার মেসেজ লিখুন…"></textarea></div><button id="supSend" class="supsn" data-sup="send">' + SPP + 'সেন্ড</button></div></main></div>';
 }
 function supDraw(list) {
   const box = document.getElementById('supBox'); if (!box) return;
   const tm = (t) => { const d = new Date(t || Date.now()); return bn(d.getHours() % 12 || 12) + ':' + bn(String(d.getMinutes()).padStart(2, '0')) + (d.getHours() >= 12 ? ' PM' : ' AM'); };
-  box.innerHTML = list.length ? list.map((m) => '<div class="supb ' + (m.from === 'a' ? 'a' : 'u') + '">' + (m.from === 'a' ? '<em>সাপোর্ট</em>' : '') + esc(m.text || '') + '<small>' + tm(m.at) + '</small></div>').join('') : '<div class="supem">আপনার মেসেজ এখানে দেখা যাবে। নিচে লিখে Send message চাপুন, সাপোর্ট টিম উত্তর দেবে।</div>';
+  const chk = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4 4 8-9M10 16l1 1 9-10"/></svg>';
+  box.innerHTML = list.length ? list.map((m) => m.from === 'a'
+    ? '<div class="spr a"><span class="spav">' + SPH + '</span><div class="spbub a"><em>অ্যাডমিন</em>' + esc(m.text || '') + '</div></div><div class="sptm a">' + tm(m.at) + '</div>'
+    : '<div class="spr u"><div class="spbub u">' + esc(m.text || '') + '</div><span class="spav">' + SPU + '</span></div><div class="sptm u">' + tm(m.at) + ' ' + chk + '</div>').join('')
+    : '<div class="spask"><b>আপনার কী সমস্যা?</b><span><i></i>আমাদেরকে জানান।<i></i></span></div>';
   box.scrollTop = box.scrollHeight;
 }
 async function supInit(n) {
@@ -3718,9 +3799,12 @@ function wLogin() {
     '<div style="text-align:center;margin-top:4px">নতুন লেখক? <button class="wlink" data-w="go" data-href="/w/signup">অ্যাকাউন্ট খুলুন</button></div></div>', null, true);
 }
 let wPhoto = '';
-const WZ_N = 6;
+const WZ_N = 1;
+let wGo = null;
+const WGBTN = '<button type="button" class="glbtn" data-w="wz-google"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google দিয়ে চালিয়ে যান</button>';
+const GBTN = '<button type="button" class="glbtn" data-gl="1"><svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Google দিয়ে চালিয়ে যান</button>';
 function wSignup() {
-  wPhoto = '';
+  wPhoto = ''; wGo = null;
   const I = {
     user: P('<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>'), at: P('<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>'),
     lock: P('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'), mail: P('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
@@ -3732,50 +3816,52 @@ function wSignup() {
     tt: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#000"/><path fill="#fff" d="M16.6 8.3a3 3 0 0 1-2.2-2.6h-2.1v8.6a1.8 1.8 0 1 1-1.3-1.7V10.5a4 4 0 1 0 3.4 4V10a5 5 0 0 0 2.9.9V8.8a3 3 0 0 1-.7-.5z"/></svg>',
     wa: '<svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#25d366"/><path fill="#fff" d="M12 5.5a6.5 6.5 0 0 0-5.6 9.8L5.5 18.5l3.3-.9A6.5 6.5 0 1 0 12 5.5zm3.4 8.9c-.2.5-1 .9-1.4.9-.4 0-.8.1-2.6-.6a8.6 8.6 0 0 1-3-2.7c-.6-.8-.9-1.600-.9-2.200 0-.7.4-1 .5-1.200.1-.2.3-.2.5-.2h.4c.1 0 .3 0 .4.300l.6 1.400c.1.100 0 .3 0 .4l-.3.400c-.1.100-.2.300-.1.500a5 5 0 0 0 2.400 2c.2.100.4.100.5-.1l.6-.8c.1-.2.300-.2.500-.1l1.400.7c.2.100.3.200.3.300 0 .2 0 .6-.2 1z"/></svg>'
   };
-  const fld = (id, ph, ic, o) => { o = o || {}; return '<div class="wzin"><span class="wzi">' + ic + '</span><input id="' + id + '" type="' + (o.t || 'text') + '" placeholder="' + ph + '"' + (o.ac ? ' autocomplete="' + o.ac + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.ml ? ' maxlength="' + o.ml + '"' : '') + '>' + (o.clr ? '<button type="button" class="wzx" data-w="wz-clr" data-id="' + id + '" aria-label="মুছুন">' + I.x + '</button>' : '') + (o.pw ? '<button type="button" class="wzx" data-w="pw" data-id="' + id + '" aria-label="পাসওয়ার্ড দেখান বা লুকান">' + I.eye + '</button>' : '') + '</div>'; };
-  const nx = '<button type="button" class="wbtn wzn" data-w="wz-next">পরবর্তী</button>';
-  const gt = (v, l, ic) => '<button type="button" class="wzg" data-w="wz-g" data-v="' + v + '"><i>' + P('<path d="m5 12 5 5 9-10"/>') + '</i>' + ic + '<b>' + l + '</b></button>';
-  const steps = [
-    '<h2>আপনার নাম লিখুন</h2><p class="wzs2">অনুগ্রহ করে আপনার সঠিক নাম ব্যবহার করুন</p><div class="wzrow">' + fld('wz-fn', 'প্রথম নাম', I.user, { ac: 'given-name', clr: 1 }) + fld('wz-sn', 'শেষ নাম', I.user, { ac: 'family-name', clr: 1 }) + '</div>' + nx +
-      '<div class="wzlg">আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" class="wlink" data-w="go" data-href="/w">লগইন</button></div>',
-    '<h2>আপনার ইউজারনেম লিখুন</h2>' + fld('ws-un', 'ইউজারনেম', I.at, { ac: 'username', ml: 20 }) + '<p class="wzh">৩–২০ অক্ষর, শুধু a-z, 0-9, _ বা .</p><h3>আপনার লিঙ্গ নির্বাচন করুন</h3><div class="wzgs">' + gt('m', 'পুরুষ', I.male) + gt('f', 'নারী', I.female) + gt('o', 'অন্যান্য', I.other) + '</div>' + nx,
-    '<h2>পাসওয়ার্ড দিন</h2>' + fld('ws-p', 'পাসওয়ার্ড', I.lock, { t: 'password', ac: 'new-password', pw: 1 }) + fld('wz-p2', 'পাসওয়ার্ড আবার লিখুন', I.lock, { t: 'password', ac: 'new-password', pw: 1 }) + '<p class="wzh">কমপক্ষে ৮ অক্ষর ব্যবহার করুন</p>' + nx,
-    '<h2>আপনার সোশ্যাল লিংক দিন</h2><p class="wzs2">ফেসবুক বা টিকটকের যেকোনো একটি লিংক দিন</p>' + fld('wz-fb', 'ফেসবুক প্রোফাইল/পেজ লিংক', I.fb, { t: 'url', ac: 'url' }) + fld('wz-tt', 'টিকটক প্রোফাইল লিংক', I.tt, { t: 'url' }) + '<p class="wzh">একজন একটাই অ্যাকাউন্ট খুলতে পারবেন — তাই আপনার আসল প্রোফাইল বা পেজের লিংক দিন</p>' + nx,
-    '<h2>প্রোফাইল ছবি বেছে নিন</h2><p class="wzs2">প্রোফাইল সাজাতে একটি ছবি দিন</p><button type="button" class="wzph" data-w="pick-av" aria-label="ছবি নির্বাচন করুন"><div id="wavBox"><span class="wzpi">' + I.cam + '<b>ট্যাপ করে ছবি দিন</b></span><span class="cam" hidden></span></div></button><button type="button" class="wzgal" data-w="pick-av">' + I.img + 'গ্যালারি থেকে বেছে নিন</button><input type="file" id="wavF" accept="image/*" hidden>' + nx + '<p class="wzh c">পরে প্রোফাইল সেটিংস থেকে বদলাতে পারবেন</p>',
-    '<h2>হোয়াটসঅ্যাপ নম্বর ও ইমেইল দিন</h2><p class="wzs2">অ্যাকাউন্ট চালু ও যাচাইয়ের জন্য এটি ব্যবহার হবে</p>' + fld('ws-wa', 'হোয়াটসঅ্যাপ নম্বর (যেটা চালু আছে)', I.wa, { t: 'tel', ac: 'tel', im: 'numeric' }) + fld('ws-e', 'ইমেইল (জিমেইল)', I.mail, { t: 'email', ac: 'username', im: 'email' }) +
-      '<div class="werr" id="wErr" role="alert"></div><button type="button" class="wbtn wzn" data-w="signup" id="wBtn">অ্যাকাউন্ট খুলুন</button><p class="wzh c">চালিয়ে গেলে আপনি আমাদের শর্তাবলি ও গোপনীয়তা নীতি মেনে নিচ্ছেন</p>'
-  ];
-  return wPage('লেখক অ্যাকাউন্ট', '<div class="wauth wz" id="wzf" data-step="1"><div class="wzbar"><button type="button" class="wzb" data-w="wz-back" aria-label="পিছনে">' + I.back + '</button><div class="wzpg"><i id="wzFill" style="width:' + (100 / WZ_N) + '%"></i></div><span id="wzNo">ধাপ ১/' + bn(WZ_N) + '</span></div>' +
-    '<div class="wzbrand">' + I.book + '<b>নীল চিরকুট</b></div>' + steps.map((h, k) => '<section class="wzst" data-s="' + (k + 1) + '"' + (k ? ' hidden' : '') + '>' + h + '</section>').join('') +
-    '<div class="werr" id="wErr2" role="alert"></div><input type="hidden" id="ws-n"><input type="hidden" id="ws-m"><input type="hidden" id="ws-gn"><input type="hidden" id="ws-co"><input type="hidden" id="ws-lg" value="bn"><input type="hidden" id="ws-sl"></div>', null, true);
+  const fld = (id, ph, ic, o) => { o = o || {}; return '<div class="wzin"><span class="wzi">' + ic + '</span><input id="' + id + '" type="' + (o.t || 'text') + '" placeholder="' + ph + '"' + (o.ac ? ' autocomplete="' + o.ac + '"' : '') + (o.im ? ' inputmode="' + o.im + '"' : '') + (o.ml ? ' maxlength="' + o.ml + '"' : '') + '>' + (o.pw ? '<button type="button" class="wzx" data-w="pw" data-id="' + id + '" aria-label="দেখান">' + I.eye + '</button>' : '') + '</div>'; };
+  return wPage('লেখক অ্যাকাউন্ট', '<div class="wauth wz" id="wzf"><div class="wzbrand">' + I.book + '<b>নীল চিরকুট</b></div><h2>লেখক অ্যাকাউন্ট খুলুন</h2>' +
+    '<div class="wzgo-hide">' + WGBTN + '<div class="wzor"><span>অথবা</span></div></div>' +
+    '<p class="wzs2 wzgo-note" hidden>Google দিয়ে ঢোকা হয়েছে। বাকি তথ্যগুলো দিন।</p>' +
+    '<div class="wzgo-hide">' + fld('wz-nm', 'আপনার নাম', I.user, { ac: 'name' }) + '</div>' +
+    fld('ws-un', 'ইউজারনেম', I.at, { ac: 'username', ml: 20 }) +
+    '<h3>লিঙ্গ</h3><div class="wzgs"><input type="hidden" id="ws-gn">' + [['m', 'পুরুষ', I.male], ['f', 'নারী', I.female], ['o', 'অন্যান্য', I.other]].map((x) => '<button type="button" class="wzg" data-w="wz-g" data-v="' + x[0] + '"><i>' + P('<path d="m5 12 5 5 9-10"/>') + '</i>' + x[2] + '<b>' + x[1] + '</b></button>').join('') + '</div>' +
+    '<h3>জন্মতারিখ</h3><div class="wzbd"><select id="wz-bd" aria-label="দিন"><option value="">দিন</option>' + Array.from({ length: 31 }, (_, i) => '<option value="' + (i + 1) + '">' + bn(i + 1) + '</option>').join('') + '</select><select id="wz-bm" aria-label="মাস"><option value="">মাস</option>' + ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'].map((m, i) => '<option value="' + (i + 1) + '">' + m + '</option>').join('') + '</select><select id="wz-by" aria-label="বছর"><option value="">বছর</option>' + Array.from({ length: 80 }, (_, i) => new Date().getFullYear() - 5 - i).map((y) => '<option value="' + y + '">' + bn(y) + '</option>').join('') + '</select></div>' +
+    '<h3>প্রোফাইল ছবি</h3><button type="button" class="wzph" data-w="wz-av" aria-label="ছবি নির্বাচন করুন"><div id="wzAv"><span class="wzpi">' + I.cam + '<b>ছবি দিন</b></span></div></button><input type="file" id="wzAvF" accept="image/*" hidden>' +
+    '<div class="wzgo-hide">' + fld('ws-p', 'পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)', I.lock, { t: 'password', ac: 'new-password', pw: 1 }) + fld('ws-e', 'সচল জিমেইল', I.mail, { t: 'email', ac: 'email', im: 'email' }) + '</div>' +
+    fld('wz-fb', 'সোশ্যাল লিংক (ফেসবুক বা টিকটক)', I.fb, { t: 'url', ac: 'url' }) +
+    fld('ws-wa', 'হোয়াটসঅ্যাপ নম্বর (যেটা চালু আছে)', I.wa, { t: 'tel', ac: 'tel', im: 'numeric' }) +
+    '<div class="werr" id="wErr" role="alert"></div><button type="button" class="wbtn wzn" data-w="signup" id="wBtn">অ্যাকাউন্ট খুলুন</button><p class="wzh c">চালিয়ে গেলে আপনি আমাদের শর্তাবলি ও গোপনীয়তা নীতি মেনে নিচ্ছেন</p>' +
+    '<div class="wzlg">আগে থেকেই অ্যাকাউন্ট আছে? <button type="button" class="wlink" data-w="go" data-href="/w">লগইন</button></div>' +
+    '<input type="hidden" id="ws-n"><input type="hidden" id="ws-m"><input type="hidden" id="ws-co"><input type="hidden" id="ws-lg" value="bn"><input type="hidden" id="ws-sl"></div>', null, true);
 }
-const wzErr = (m) => { const a = document.getElementById('wErr'), b = document.getElementById('wErr2'); const t = document.getElementById('wzf'); const v = +(t && t.dataset.step) || 1; const e = (v === WZ_N ? a : b) || a; if (a) a.textContent = ''; if (b) b.textContent = ''; if (e) e.textContent = m || ''; return m || ''; };
-function wzCheck(k) {
+const wzErr = (m) => { const a = document.getElementById('wErr'); if (a) a.textContent = m || ''; return m || ''; };
+const WZ_RE = /^https?:\/\/(www\.|m\.|web\.|mbasic\.|vt\.|vm\.)?(facebook\.com|fb\.com|fb\.me|fb\.watch|tiktok\.com)\/\S+/i;
+function wzCheck() {
   const g = (id) => wv(id);
-  if (k === 1) { if (!g('wz-fn')) return 'প্রথম নাম লিখুন'; if (!g('wz-sn')) return 'শেষ নাম লিখুন'; }
-  if (k === 2) { const un = g('ws-un').toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9_.]{3,20}$/.test(un)) return 'ইউজারনেম ৩–২০ অক্ষর, শুধু a-z, 0-9, _ বা . দিন'; if (!g('ws-gn')) return 'লিঙ্গ নির্বাচন করুন'; }
-  if (k === 3) { const p = (document.getElementById('ws-p') || {}).value || '', q = (document.getElementById('wz-p2') || {}).value || ''; if (p.length < 8) return 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষর দিন'; if (p !== q) return 'দুই ঘরের পাসওয়ার্ড মিলছে না'; }
-  if (k === 4) { const re = /^https?:\/\/(www\.|m\.|web\.|mbasic\.|vt\.|vm\.)?(facebook\.com|fb\.com|fb\.me|fb\.watch|tiktok\.com)\/\S+/i, f = g('wz-fb'), t = g('wz-tt'); if (!f && !t) return 'ফেসবুক বা টিকটকের একটি লিংক দিন'; if ((f && !re.test(f)) || (t && !re.test(t))) return 'সঠিক লিংক দিন (https://facebook.com/... বা https://tiktok.com/@...)'; }
+  if (!wGo) { if (!g('wz-nm')) return 'আপনার নাম লিখুন'; }
+  const un = g('ws-un').toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9_.]{3,20}$/.test(un)) return 'ইউজারনেম ৩–২০ অক্ষর, শুধু a-z, 0-9, _ বা . দিন';
+  if (!wGo) { const p = (document.getElementById('ws-p') || {}).value || ''; if (p.length < 8) return 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষর দিন'; if (!/^\S+@\S+\.\S+$/.test(g('ws-e'))) return 'সঠিক জিমেইল দিন'; }
+  if (!g('ws-gn')) return 'লিঙ্গ নির্বাচন করুন';
+  const bd = +g('wz-bd'), bm = +g('wz-bm'), by = +g('wz-by'); if (!bd || !bm || !by) return 'জন্মতারিখ দিন';
+  const bt = new Date(by, bm - 1, bd); if (bt.getMonth() !== bm - 1 || bt.getDate() !== bd) return 'সঠিক জন্মতারিখ দিন';
+  const nw = new Date(); let ag = nw.getFullYear() - by; if (nw.getMonth() < bm - 1 || (nw.getMonth() === bm - 1 && nw.getDate() < bd)) ag--; if (ag <= 16) return 'দুঃখিত, ১৬ বছর বা তার নিচের বয়সীরা লেখক হতে পারবেন না';
+  if (!g('wz-fb')) return 'ফেসবুক বা টিকটকের একটি লিংক দিন'; if (!WZ_RE.test(g('wz-fb'))) return 'সঠিক লিংক দিন (https://facebook.com/... বা https://tiktok.com/@...)';
+  const wa = g('ws-wa').replace(/[\s-]/g, ''); if (!/^\+?\d{7,15}$/.test(wa)) return 'সঠিক হোয়াটসঅ্যাপ নম্বর দিন — যেটা চালু আছে';
   return '';
 }
 function wzSync() {
   const set = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
-  set('ws-n', (wv('wz-fn') + ' ' + wv('wz-sn')).trim());
+  set('ws-n', wGo ? (wGo.displayName || (wGo.email || '').split('@')[0]) : wv('wz-nm'));
   const wa = wv('ws-wa').replace(/[\s-]/g, ''); set('ws-m', wa);
   const mp = [['+91', 'IN'], ['+92', 'PK'], ['+977', 'NP'], ['+94', 'LK'], ['+975', 'BT'], ['+960', 'MV'], ['+93', 'AF']]; let co = 'BD'; mp.forEach((x) => { if (wa.indexOf(x[0]) === 0) co = x[1]; }); set('ws-co', co);
-  set('ws-sl', wv('wz-fb') || wv('wz-tt'));
+  set('ws-sl', wv('wz-fb'));
 }
-function wzShow(k) {
-  const t = document.getElementById('wzf'); if (!t) return; t.dataset.step = k;
-  t.querySelectorAll('.wzst').forEach((x) => { x.hidden = +x.dataset.s !== k; });
-  const f = document.getElementById('wzFill'); if (f) f.style.width = (k * 100 / WZ_N) + '%';
-  const n = document.getElementById('wzNo'); if (n) n.textContent = 'ধাপ ' + bn(k) + '/' + bn(WZ_N);
-  wzErr(''); try { window.scrollTo(0, 0); } catch (e) { /* ignore */ }
-  const i = t.querySelector('.wzst[data-s="' + k + '"] input:not([type=hidden])'); if (i && k !== 5) setTimeout(() => { try { i.focus(); } catch (e) { /* ignore */ } }, 120);
+function wzGoMode(u) {
+  wGo = u; const t = document.getElementById('wzf'); if (!t) return;
+  t.querySelectorAll('.wzgo-hide').forEach((x) => { x.hidden = true; });
+  const n = t.querySelector('.wzgo-note'); if (n) { n.hidden = false; n.textContent = 'Google দিয়ে ঢোকা হয়েছে (' + (u.email || '') + ')। বাকি তথ্যগুলো দিন।'; }
 }
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' || !e.target || !e.target.closest || !e.target.closest('#wzf')) return;
-  const sec = e.target.closest('.wzst'); const b = sec && sec.querySelector('[data-w="wz-next"],[data-w="signup"]'); if (b) { e.preventDefault(); b.click(); }
+  const b = document.getElementById('wBtn'); if (b) { e.preventDefault(); b.click(); }
 });
 
 /* ---- ড্যাশবোর্ড ---- */
@@ -4066,10 +4152,10 @@ async function wClick(ev) {
         el.disabled = true; try { await WR.fs.doc('books/' + k[0] + '/comments/' + k[1]).update({ reply: { text: t.slice(0, 200), at: Date.now(), name: (WR.prof && WR.prof.name) || '' } }); WR.cache = null; toast('উত্তর পাঠানো হয়েছে'); route(); } catch (x) { el.disabled = false; toast(wErr(x)); } break;
       }
       case 'retry': WR.ready = null; WR.cache = null; route(); break;
-      case 'wz-next': { const t = document.getElementById('wzf'); const k = +(t && t.dataset.step) || 1; const r = wzCheck(k); if (r) { wzErr(r); break; } wzSync(); wzShow(Math.min(WZ_N, k + 1)); break; }
-      case 'wz-back': { const t = document.getElementById('wzf'); const k = +(t && t.dataset.step) || 1; if (k <= 1) nav('/w', true); else wzShow(k - 1); break; }
-      case 'wz-clr': { const i = document.getElementById(el.dataset.id); if (i) { i.value = ''; i.focus(); } break; }
+      case 'wz-back': nav('/w', true); break;
       case 'wz-g': { document.getElementById('ws-gn').value = el.dataset.v; document.querySelectorAll('.wzg').forEach((x) => x.classList.toggle('on', x === el)); wzErr(''); break; }
+      case 'wz-av': { const f = document.getElementById('wzAvF'); if (f) f.click(); break; }
+      case 'wz-clr': { const i = document.getElementById(el.dataset.id); if (i) { i.value = ''; i.focus(); } break; }
       case 'pw': { const i = document.getElementById(el.dataset.id); if (i) i.type = i.type === 'password' ? 'text' : 'password'; break; }
       case 'pick-av': { toast('লেখকের ছবি নীল চিরকুটের লোগোই থাকবে'); break; }
       case 'fin-on': {
@@ -4095,15 +4181,28 @@ async function wClick(ev) {
         const e = wv('wl-e'); if (!e) return wSet('আগে ইমেইল লিখুন');
         try { await WR.auth.sendPasswordResetEmail(e); wSet('পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে', true); } catch (x) { wSet(wErr(x)); } break;
       }
+      case 'wz-google': {
+        if (typeof window.jpGoogleLogin !== 'function') { toast('Google লগইন এখনো চালু হয়নি'); break; }
+        try {
+          const r = await window.jpGoogleLogin(); const u = (r && r.user) || (WR.auth && WR.auth.currentUser); if (!u) break; WR.user = u;
+          const d = await WR.fs.doc('authors/' + u.uid).get(); if (d.exists) { await wLoadProf(); route(); break; }
+          wzGoMode(u);
+        } catch (x) { toast(wErr(x)); }
+        break;
+      }
       case 'signup': {
-        if (document.getElementById('wzf')) { wzSync(); for (let k = 1; k <= 4; k++) { const r = wzCheck(k); if (r) { wzShow(k); return wzErr(r); } } }
-        const n = wv('ws-n'), e = wv('ws-e'), m = wv('ws-m').replace(/[\s-]/g, ''), p = document.getElementById('ws-p').value;
-        if (!n) return wSet('নাম লিখুন'); const un = wv('ws-un').toLowerCase().replace(/^@/, ''); if (!/^[a-z0-9_.]{3,20}$/.test(un)) return wSet('ইউজারনেম ৩–২০ অক্ষর, শুধু a-z, 0-9, _ বা . দিন'); if (!/^\S+@\S+\.\S+$/.test(e)) return wSet('সঠিক ইমেইল দিন'); const gn = wv('ws-gn'); if (!gn) return wSet('লিঙ্গ নির্বাচন করুন'); const co = wv('ws-co'), lg = wv('ws-lg'); if (!co) return wSet('দেশ সিলেক্ট করুন'); if (!lg) return wSet('ভাষা সিলেক্ট করুন'); const wa = wv('ws-wa').replace(/[\s-]/g, ''); if (co === 'BD' ? !/^(\+?88)?01[3-9]\d{8}$/.test(wa) : !/^\+?\d{7,15}$/.test(wa)) return wSet('সঠিক হোয়াটসঅ্যাপ নাম্বার দিন — যেটা চালু আছে (০১XXXXXXXXX)'); const sl = wv('ws-sl'); if (!/^https?:\/\/(www\.|m\.|web\.|mbasic\.|vt\.|vm\.)?(facebook\.com|fb\.com|fb\.me|fb\.watch|tiktok\.com)\/\S+/i.test(sl)) return wSet('সঠিক ফেসবুক বা টিকটক লিংক দিন (https://facebook.com/... বা https://tiktok.com/@...)'); if (co === 'BD' ? !/^(\+?88)?01\d{9}$/.test(m) : !/^\+?\d{7,15}$/.test(m)) return wSet(co === 'BD' ? 'সঠিক মোবাইল নাম্বার দিন (০১XXXXXXXXX)' : 'সঠিক মোবাইল নাম্বার দিন (দেশের কোড সহ)'); if (p.length < 6) return wSet('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
+        wzSync(); const r0 = wzCheck(); if (r0) return wzErr(r0);
+        const un = wv('ws-un').toLowerCase().replace(/^@/, ''), m = wv('ws-m'), wa = m, co = wv('ws-co') || 'BD', lg = 'bn', sl = wv('ws-sl'), p = (document.getElementById('ws-p') || {}).value || '';
+        const n = wv('ws-n'), e = wGo ? (wGo.email || '') : wv('ws-e'), gn = wv('ws-gn'), bi = wv('wz-by') + '-' + String(wv('wz-bm')).padStart(2, '0') + '-' + String(wv('wz-bd')).padStart(2, '0');
         wSet(''); wBusy(1);
         try {
           if (!(await flagOk('reg', 'নতুন নিবন্ধন এখন বন্ধ আছে'))) { wBusy(0); return; }
-          const cr = await WR.auth.createUserWithEmailAndPassword(e, p); WR.user = cr.user; try { await cr.user.updateProfile({ displayName: n }); } catch (x) { /* ignore */ }
-          const o = { name: n, username: un, gender: gn, email: e, phone: m, whatsapp: wa, country: co, lang: lg, social: sl, photo: wPhoto || '', bio: '', blocked: false, status: 'pending', createdAt: Date.now() }; try { await WR.fs.doc('usernames/' + un).set({ uid: cr.user.uid, at: o.createdAt }); } catch (x) { try { await cr.user.delete(); } catch (y) { /* ignore */ } WR.user = null; wSet('এই ইউজারনেম আগেই নেওয়া — অন্য একটি দিন'); wBusy(0); return; } await WR.fs.doc('authors/' + cr.user.uid).set(o); try { await WR.fs.doc('profiles/' + cr.user.uid).set({ name: n, username: un, gender: gn, photo: wPhoto || '', bio: '', country: co, lang: lg, followers: 0, createdAt: o.createdAt }); } catch (x) { /* ignore */ } WR.prof = o; store.set('jp_wemail', e); toast('অ্যাকাউন্ট তৈরি হয়েছে'); nav('/w', true);
+          let cu = wGo;
+          if (!cu) { const cr = await WR.auth.createUserWithEmailAndPassword(e, p); cu = cr.user; try { await cu.updateProfile({ displayName: n }); } catch (x) { /* ignore */ } }
+          WR.user = cu;
+          const o = { name: n, username: un, gender: gn, email: e, phone: m, whatsapp: wa, country: co, lang: lg, social: sl, birth: bi, photo: wPhoto || '', bio: '', blocked: false, status: 'pending', createdAt: Date.now() };
+          try { await WR.fs.doc('usernames/' + un).set({ uid: cu.uid, at: o.createdAt }); } catch (x) { if (!wGo) { try { await cu.delete(); } catch (y) { /* ignore */ } WR.user = null; } wSet('এই ইউজারনেম আগেই নেওয়া — অন্য একটি দিন'); wBusy(0); return; }
+          await WR.fs.doc('authors/' + cu.uid).set(o); try { await WR.fs.doc('profiles/' + cu.uid).set({ name: n, username: un, gender: gn, photo: wPhoto || '', bio: '', country: co, lang: lg, followers: 0, createdAt: o.createdAt }); } catch (x) { /* ignore */ } WR.prof = o; wGo = null; store.set('jp_wemail', e); toast('অ্যাকাউন্ট তৈরি হয়েছে'); nav('/w', true);
         } catch (x) { wSet(wErr(x)); wBusy(0); } break;
       }
       case 'wtheme': store.set('jp_wtheme', store.get('jp_wtheme', 'light') === 'light' ? 'dark' : 'light'); document.body.classList.toggle('wdark', store.get('jp_wtheme', 'light') !== 'light'); (function () { const x = location.hash; location.hash = x; try { route(); } catch (e) { /* ignore */ } })(); break;
@@ -4190,6 +4289,7 @@ document.addEventListener('input', (e) => { if (e.target && e.target.id === 'wEd
 document.addEventListener('change', async (e) => {
   const t = e.target; if (!t || !t.files || !t.files[0]) return;
   try {
+    if (t.id === 'wzAvF') { wPhoto = await wImg(t.files[0], 220, .78); const bx = document.getElementById('wzAv'); if (bx) bx.innerHTML = '<img src="' + wPhoto + '" alt="">'; }
     if (t.id === 'wavF') { wPhoto = await wImg(t.files[0], 220, .78); const bx = document.getElementById('wavBox'); if (bx) { const cam = bx.querySelector('.cam'); bx.innerHTML = '<img src="' + wPhoto + '" alt="">'; bx.append(cam); } WR.dirty = true; }
     if (t.id === 'wmShotF') { wMonShot = await wImg(t.files[0], 900, .7); const bx = document.getElementById('wmShotBox'); if (bx) bx.innerHTML = '<img src="' + wMonShot + '" alt="স্ক্রিনশট" style="max-width:100%;max-height:220px;border-radius:10px">'; }
     if (t.id === 'wCovF') { wCover = await wImg(t.files[0], 360, .72); const bx = document.getElementById('wCovBox'); if (bx) bx.innerHTML = '<img src="' + wCover + '" alt="কভার" style="max-height:230px;border-radius:12px">'; WR.dirty = true; }
@@ -4432,7 +4532,8 @@ async function rvSend() {
   const t = ($('#rvTxt').value || '').trim(); if (!rvRate) return err('আগে স্টার রেটিং দিন'); if (!t) return err('মন্তব্য লিখুন');
   const a = getAcct(); if (!a) { toast('রিভিউ দিতে আগে আপনার নাম দিন'); openSheet(acctSheet()); return; }
   const f = SFB(); if (!f) return err('ইন্টারনেট সংযোগ নেই'); const btn = $('[data-s=rv-send]'); if (btn) btn.disabled = true; const bid = rvBook;
-  const c = { name: a.name, text: t.slice(0, 200), at: Date.now(), rate: rvRate };
+  try { await cxAuth(); } catch (e0) { /* ignore */ }
+  const c = { name: a.name, text: t.slice(0, 200), at: Date.now(), rate: rvRate }; if (cxMe) c.uid = cxMe;
   try {
     await f.doc('books/' + bid + '/comments/' + myUid()).set(c);
     const m = store.get('jp_reviewed', {}); m[bid] = 1; store.set('jp_reviewed', m); rvOk = true; rvList.unshift(Object.assign({ id: myUid() }, c)); rvDraw(); f.doc('books/' + bid).update({ cmts: SINC(1) }).catch(() => {}); toast('রিভিউ জমা হয়েছে');
@@ -4553,7 +4654,7 @@ async function route() {
   offShow(false);
   document.body.classList.toggle('reading', page === 'read'); document.body.classList.toggle('bookpg', page === 'book'); document.body.classList.remove('lmode', 'chrome-off'); clearTimeout(chromeT);
   document.body.style.overflow = ''; document.body.style.position = ''; document.documentElement.style.overflow = '';
-  const isTab = page === 'home' || page === 'community' || page === 'lib' || page === 'me' || (page === 'cat' && !seg[1]);
+  const isTab = page === 'home' || page === 'community' || page === 'lib' || page === 'me' || page === 'search';
   document.body.classList.toggle('sub', !isTab);
   if (!isTab) { $('#mini').hidden = true; document.body.classList.remove('has-mini'); }
   setNavActive(isTab ? page : '');
@@ -4568,6 +4669,7 @@ async function route() {
     else if (page === 'myposts') { html = viewMyPosts(); }
     else if (page === 'saved') { html = viewSaved(); }
     else if (page === 'mycomments') { html = viewMyComments(); }
+    else if (page === 'mycom') { mcTab = seg[1] === 'c' ? 'c' : 'p'; html = viewMyCom(); }
     else if (page === 'favcat') { loadingView(); html = await viewFavCat(); }
     else if (page === 'foryou') { loadingView(); html = await viewForYouAll(); }
     else if (page === 'feed' || page === 'audio' || page === 'alist') { nav('/community', true); return; }
@@ -4620,6 +4722,7 @@ function afterRender(page, seg, params) {
   if (page === 'goals') fillGoalBooks();
   if (page === 'community') cxAfter();
   if (page === 'myposts') cxMyLoad();
+  if (page === 'mycom') mcDraw();
   if (page === 'saved') { cxMode = 'saved'; cxLoad(); }
   if (page === 'read') sleepLabel();
   if (page === 'w') wAfter(seg);
@@ -4886,7 +4989,7 @@ async function viewList(key, status) {
 /* ---------- ক্যাটাগরি ---------- */
 async function viewCategories() {
   const [cats, all] = await Promise.all([api('/categories'), api('/books')]);
-  return '<main class="page nohdr">' + allCard(all.length) + '<div class="sec-title"><h3>সব ক্যাটাগরি</h3></div><div class="catgrid">' + cats.map(catCard).join('') + '</div></main>';
+  return headerPage('অ্যাপের সকল ক্যাটাগরি সমূহ', true) + '<main class="page">' + allCard(all.length) + '<div class="sec-title"><h3>সব ক্যাটাগরি</h3></div><div class="catgrid">' + cats.map(catCard).join('') + '</div></main>';
 }
 async function viewCategory(name, status) {
   const st = STATUS_CHIPS.indexOf(status) >= 0 ? status : 'সব';
@@ -5067,43 +5170,61 @@ async function viewBook(id) {
   const last = store.get('jp_last', {})[b.id];
   const firstN = b.chapters.length ? b.chapters[0].n : null;
   const startN = last && b.chapters.some((c) => c.n === last) ? last : firstN;
-  const votes = (b.likes || 0) + (b.dislikes || 0);
-  const topR = '<button class="icon-btn bmh' + (saved ? ' on' : '') + '" data-act="bm" data-id="' + esc(b.id) + '" id="bmBtn" aria-label="' + (saved ? 'পছন্দের তালিকায় আছে' : 'পছন্দের তালিকায় যোগ করুন') + '">' + (IC.heart || IC.save) + '</button><button class="icon-btn" data-s="book-menu" data-id="' + esc(b.id) + '" data-t="' + esc(b.title) + '" aria-label="আরও অপশন">' + P('<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>') + '</button>';
-  let h = headerPage('বইয়ের বিবরণ', true, topR) + '<main class="page nbpage">' +
-    `<section class="nbhero"><i class="nbbg" style="background-image:url('${esc(b.cover || '')}')" aria-hidden="true"></i><div class="nbrow">${coverImg(b)}<div class="di"><h1>${esc(b.title)}</h1>${authorChip(b)}` +
-    `<div class="pr">${statusPill(b.status)}<span class="catp">${esc(b.cat)}</span>${demoPill(b)}</div>` +
-    ((b.desc || '').trim() ? `<details class="bdesc2 nbdesc"><summary><span class="bd1">${esc(b.desc.trim())}</span></summary><p>${esc(b.desc.trim())}</p></details>` : '') +
-    `@@RD@@</div></div></section>`;
-  const totCh = b.chapters.length; let sumP = 0;
-  b.chapters.forEach((c) => { sumP += isDone(b.id, c.n) ? 100 : Math.min(100, cpOf(b.id, c.n) || 0); });
-  const bpct = totCh ? Math.round(sumP / totCh) : 0;
-  const contLbl = (last && startN === last) || bpct > 0 ? 'পড়া চালিয়ে যান' : 'পড়া শুরু করুন';
-  const _rxPlace = 1;
+  const STAR = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+  const eyeI = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   const rxOn = (k) => b.myReaction === k;
   const allDl0 = b.chapters.length && b.chapters.every((c) => dl[c.n]);
-  const rdBtn = startN != null ? `<button class="nbread" data-act="read" data-id="${esc(b.id)}" data-n="${startN}"><span>${IC.read}পড়ুন · পর্ব ${bn(startN)}</span><i class="cpb" style="width:${bpct}%" aria-hidden="true"></i></button>` : '';
-  const rxHtml = `<div class="nbpills bkbtns" role="group" aria-label="বইয়ের প্রতিক্রিয়া">` +
-    `<button class="nbp${rxOn('like') ? ' on' : ''}" id="likeBtn" data-act="react" data-r="like" data-id="${esc(b.id)}" aria-pressed="${rxOn('like')}" aria-label="পছন্দ করুন"><i class="rxi">${IC.like}</i><span>লাইক</span><b class="bdg" id="likeN" data-n="${b.likes || 0}">${fmtN(b.likes || 0)}</b></button>` +
-    `<button class="nbp" data-s="rv-open" data-id="${esc(b.id)}" aria-haspopup="dialog" aria-label="মন্তব্য ও রেটিং"><i class="rxi">${IC.chat}</i><span>মন্তব্য</span><b class="bdg">${bn(b.cmts || 0)}</b></button>` +
-    `<button class="nbp${rxOn('dislike') ? ' on' : ''}" id="dislikeBtn" data-act="react" data-r="dislike" data-id="${esc(b.id)}" aria-pressed="${rxOn('dislike')}" aria-label="ডিজলাইক"><i class="rxi">${IC.dislike}</i><span>ডিসলাইক</span><b class="bdg" id="dislikeN" data-n="${b.dislikes || 0}" hidden>${fmtN(b.dislikes || 0)}</b></button>` +
-    (b.chapters.length ? `<button class="nbp dlall${allDl0 ? ' fin' : ''}"${allDl0 ? ' disabled' : ''} data-act="dl-all" data-id="${esc(b.id)}" aria-label="সব ডাউনলোড"><span class="dlf" style="width:${allDl0 ? 100 : 0}%"></span><span class="dlt"><i class="rxi">${allDl0 ? IC.check : IC.download}</i> ডাউনলোড</span></button>` : '') + `</div>`;
-  h = h.replace('@@RD@@', () => '<div class="nbrd">' + rdBtn + '<span class="nbv">ভিউ: <b id="readsN">' + fmtV(b.reads || 0) + '</b></span></div>');
-  h += rxHtml;
-  h += `<div class="panel bpanel nbtoc" id="tabCh"><div class="chhd"><h3 class="chh">সূচিপত্র</h3></div><div class="chlist" role="list">`;
-  if (!b.chapters.length) h += '<div class="empty">এই বইয়ে এখনো কোনো অধ্যায় যোগ করা হয়নি।</div>';
-  b.chapters.forEach((c) => {
-    const p = cpOf(b.id, c.n); const fin = isDone(b.id, c.n); const tm = ctOf(b.id, c.n); const cur = last === c.n; const done = !!dl[c.n];
-    const seen = cur || fin || p || tm; let sl = '';
-    if (cur) sl = 'পড়ছেন, ' + bn(p) + '% পড়া হয়েছে'; else if (fin) sl = 'পড়া শেষ'; else if (p || tm) sl = bn(p) + '% পড়া হয়েছে';
-    const tt = (c.title || '').trim(); const sub = tt && tt !== 'পর্ব ' + bn(c.n) ? tt : '';
-    h += `<div class="ch${cur ? ' rd' : ''}${fin ? ' fin' : ''}${seen ? ' seen' : ''}" role="listitem"><button class="chm" data-act="read" data-id="${esc(b.id)}" data-n="${c.n}" aria-label="অধ্যায় ${bn(c.n)}: ${esc(c.title)}${sl ? ', ' + sl : ''}"><span class="chn" aria-hidden="true">${bn(c.n)}</span><span class="cht"><b>পর্ব ${bn(c.n)}</b>${sub ? '<small>' + esc(sub) + '</small>' : ''}</span></button>` +
-      `<button class="chdl${done ? ' done' : ''}"${done ? ' disabled' : ''} data-act="dl-ch" data-id="${esc(b.id)}" data-n="${c.n}" aria-label="${esc(c.title)} ${done ? 'ডাউনলোড করা আছে' : 'ডাউনলোড করুন'}">${done ? IC.check : IC.download}</button></div>`;
-  });
+  const hdr = '<header class="hdr bk2h"><div class="hdr-row"><button class="icon-btn" data-act="back" aria-label="পেছনে" data-i="back"></button>' +
+    '<div class="hdr-title bk2id" id="bk2id">লেখক ID: <span id="bk2un">' + esc(b.author) + '</span></div>' +
+    '<button class="icon-btn" data-s="book-menu" data-id="' + esc(b.id) + '" data-t="' + esc(b.title) + '" aria-label="আরও অপশন">' + P('<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>') + '</button>' +
+    '<button class="bk2au" data-s="author" data-k="' + esc(akey(b)) + '" aria-label="লেখকের পেজ"><span class="bk2ava" data-aid="' + esc(b.authorId || '') + '">' + (b.authorPhoto ? '<img src="' + esc(b.authorPhoto) + '" alt="">' : avInit(b.author)) + '</span><small>' + esc(b.author) + '</small></button></div></header>';
+  let h = hdr + '<main class="page bk2pg">' +
+    `<section class="bk2hero"><i class="bk2bg" style="background-image:url('${esc(b.cover || '')}')" aria-hidden="true"></i><div class="bk2row">${coverImg(b)}<div class="bk2di"><h1>${esc(b.title)}</h1><div class="bk2chips"><span>ক্যাটাগরি: ${esc(b.cat || '')}</span>${b.status ? '<span>অবস্থা: ' + esc(b.status) + '</span>' : ''}${b.demo ? '<span>ডেমো</span>' : ''}</div>` +
+    ((b.desc || '').trim() ? `<p>${esc(b.desc.trim())}</p>` : '') + `</div></div></section>`;
+  h += `<div class="bk2acts" role="group" aria-label="বইয়ের প্রতিক্রিয়া">` +
+    `<button class="bk2a${rxOn('like') ? ' on' : ''}" id="likeBtn" data-act="react" data-r="like" data-id="${esc(b.id)}" aria-pressed="${rxOn('like')}" aria-label="পছন্দ করুন">${IC.like}<em>Like</em><b id="likeN" data-n="${b.likes || 0}">${bn(b.likes || 0)}</b></button>` +
+    `<button class="bk2a${rxOn('dislike') ? ' on' : ''}" id="dislikeBtn" data-act="react" data-r="dislike" data-id="${esc(b.id)}" aria-pressed="${rxOn('dislike')}" aria-label="ডিজলাইক">${IC.dislike}<em>Dislike</em><b id="dislikeN" data-n="${b.dislikes || 0}">${bn(b.dislikes || 0)}</b></button>` +
+    `<button class="bk2a" data-s="rv-open" data-id="${esc(b.id)}" aria-haspopup="dialog" aria-label="মন্তব্য ও রেটিং">${IC.chat}<em>Comment</em><b>${(b.cmts || 0) ? bn(b.cmts) : '&nbsp;'}</b></button>` +
+    `<button class="bk2a" data-act="share" data-id="${esc(b.id)}" data-t="${esc(b.title)}" aria-label="শেয়ার">${IC.share}<em>Share</em><b>&nbsp;</b></button>` +
+    `<button class="bk2a bk2fav${saved ? ' on' : ''}" id="bmBtn" data-act="bm" data-id="${esc(b.id)}" aria-label="${saved ? 'পছন্দের তালিকায় আছে' : 'পছন্দের তালিকায় যোগ করুন'}">${STAR}<em>Favorite</em><b>&nbsp;</b></button></div>` +
+    `<div class="bk2v">মোট ভিউ: <b id="readsN">${fmtV(b.reads || 0)}</b> ${eyeI}</div>`;
+  h += `<div class="bk2btns">` + (startN != null ? `<button class="bk2rd" data-act="read" data-id="${esc(b.id)}" data-n="${startN}">${IC.read}পড়ুন</button>` : '') +
+    (b.chapters.length ? `<button class="bk2dl dlall${allDl0 ? ' fin' : ''}"${allDl0 ? ' disabled' : ''} data-act="dl-all" data-id="${esc(b.id)}" aria-label="সব ডাউনলোড"><span class="dlf" style="width:${allDl0 ? 100 : 0}%"></span><span class="dlt">${allDl0 ? IC.check : IC.download} ডাউনলোড</span></button>` : '') + `</div>`;
+  BK2 = { id: b.id, ch: b.chapters.map((c) => ({ n: c.n, title: c.title })), mode: 'all', cnt: 10 };
+  h += `<div class="panel bpanel bk2toc" id="tabCh"><div class="bk2th"><h3>সূচিপত্র</h3><div class="bk2f" role="group" aria-label="ফিল্টার"><button class="on" data-bkf="all">সব</button><button data-bkf="new">নতুন</button><button data-bkf="rev">উল্টো</button></div></div><div class="chlist" id="bk2list" role="list">${bk2Rows()}</div><div id="bk2mw">${bk2More()}</div></div>`;
   cacheBook(b);
-  const bar = startN != null ? `<button class="contbar" data-act="read" data-id="${esc(b.id)}" data-n="${startN}" aria-label="${contLbl}, বইয়ের ${bn(bpct)}% পড়া হয়েছে"><span class="cbp" aria-hidden="true">${bn(bpct)}%</span><span class="cbl" aria-hidden="true">${contLbl} ${IC.play}</span></button>` : '';
+  setTimeout(() => bk2Fill(b.authorId), 60);
   const _pb = (typeof cxElig === 'function' && cxElig().some((x) => String(x.id) === String(b.id))) ? '<div class="rdpost"><button class="rdpostbtn" data-act="book-post" data-id="' + esc(b.id) + '">' + IC.pen + ' এই বইটা সম্পর্কে কিছু লিখে পোস্ট করুন</button></div>' : '';
-  return h + `</div></div>` + _pb + `</main>`;
+  return h + _pb + `</main>`;
 }
+let BK2 = null;
+function bk2List() {
+  if (!BK2) return []; const a = BK2.ch.slice();
+  if (BK2.mode === 'new') return a.reverse().slice(0, 10);
+  if (BK2.mode === 'rev') return a.reverse();
+  return a;
+}
+function bk2Rows() {
+  if (!BK2) return ''; const dl = getDl()[BK2.id] || {}, last = store.get('jp_last', {})[BK2.id], L = bk2List().slice(0, BK2.cnt);
+  if (!L.length) return '<div class="empty">এই বইয়ে এখনো কোনো অধ্যায় যোগ করা হয়নি।</div>';
+  return L.map((c) => {
+    const fin = isDone(BK2.id, c.n), cur = last === c.n, done = !!dl[c.n], tt = (c.title || '').trim(), sub = tt && !/^(পর্ব|অধ্যায়)\s/.test(tt) ? tt : '';
+    return `<div class="ch${cur ? ' rd' : ''}${fin ? ' fin' : ''}" role="listitem"><button class="chm" data-act="read" data-id="${esc(BK2.id)}" data-n="${c.n}" aria-label="অধ্যায় ${bn(c.n)}"><b>অধ্যায় ${bn(c.n)}</b>${sub ? '<small>' + esc(sub) + '</small>' : ''}</button>` +
+      (cur ? '<span class="bk2bd">পড়ছেন</span>' : fin ? '<span class="bk2bd fn">পড়া শেষ</span>' : '') +
+      `<button class="chdl${done ? ' done' : ''}"${done ? ' disabled' : ''} data-act="dl-ch" data-id="${esc(BK2.id)}" data-n="${c.n}" aria-label="অধ্যায় ${bn(c.n)} ${done ? 'ডাউনলোড করা আছে' : 'ডাউনলোড করুন'}">${done ? IC.check : IC.download}</button></div>`;
+  }).join('');
+}
+function bk2More() { const t = bk2List().length; return BK2 && t > BK2.cnt ? '<button class="bk2more" data-bk2="more">আরও ' + bn(Math.min(10, t - BK2.cnt)) + 'টি অধ্যায় দেখুন</button>' : ''; }
+async function bk2Fill(aid) {
+  if (!aid) return; const p = await getProfile(aid); if (!p) return;
+  const u = $('#bk2un'); if (u && p.username) u.textContent = '@' + p.username;
+  const a = $('.bk2ava[data-aid]'); if (a && p.photo) a.innerHTML = '<img src="' + esc(p.photo) + '" alt="">';
+}
+document.addEventListener('click', (e) => {
+  const f = e.target.closest ? e.target.closest('[data-bkf],[data-bk2="more"]') : null; if (!f || !BK2) return;
+  if (f.dataset.bkf) { BK2.mode = f.dataset.bkf; BK2.cnt = 10; $$('.bk2f button').forEach((x) => x.classList.toggle('on', x === f)); } else BK2.cnt += 10;
+  const l = $('#bk2list'), m = $('#bk2mw'); if (l) l.innerHTML = bk2Rows(); if (m) m.innerHTML = bk2More(); try { fillIcons(l); } catch (x) { /* ignore */ }
+});
 function cacheBook(b) {
   const c = getCache();
   c[b.id] = { id: b.id, title: b.title, author: b.author, authorId: b.authorId || '', authorPhoto: b.authorPhoto || '', cat: b.cat, status: b.status, desc: b.desc, cover: b.cover, demo: b.demo, reads: b.reads, likes: b.likes, dislikes: b.dislikes, chapterCount: b.chapters ? b.chapters.length : b.chapterCount, audioCount: b.audio ? b.audio.length : (b.audioCount || 0) };
@@ -5406,7 +5527,7 @@ function closeDrawer() { const w = $('#drawerWrap'); if (w) w.hidden = true; }
   document.addEventListener('touchend', (e) => { if (!on) return; on = false; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * 0.6) return; if (typeof auTab !== 'undefined' && auTab === 'about') return; const i = O.indexOf(auSt), j = i + (dx < 0 ? 1 : -1); if (i < 0 || j < 0 || j >= O.length) return; auSt = O[j]; const bd = document.getElementById('auBody'); if (bd) bd.innerHTML = auBody(); }, { passive: true }); })();
 /* ===== ট্যাবে সোয়াইপ: ডানে-বামে টানলে পাশের ট্যাব ===== */
 (function () {
-  const TABS = ['/', '/community', '/cat', '/msg', '/me'];
+  const TABS = ['/', '/search', '/community', '/me'];
   let sx = 0, sy = 0, st = 0, ok = false;
   let sc = null;
   const hScroll = (el) => { for (; el && el !== document.body; el = el.parentElement) { if (el.scrollWidth > el.clientWidth + 6) { const o = getComputedStyle(el).overflowX; if (o === 'auto' || o === 'scroll') return el; } } return null; };
@@ -5667,11 +5788,11 @@ function cxCard(p) {
   const badge = mine ? (p.pub ? '<span class="cxbd ok">প্রকাশিত</span>' : p.st === 'rejected' ? '<span class="cxbd">বাতিল হয়েছে</span>' : '<span class="cxbd">অনুমোদনের অপেক্ষায়</span>') : '';
   return '<article class="cxc"><div class="cxh"><span class="cxav" style="background:hsl(' + cxHue(nm) + ',45%,42%)">' + avInit(nm) + '</span><div class="cxn"><b>' + esc(nm) + '</b><small>' + cmDate(p.at) + '</small></div>' + badge +
     '<button class="cxmn" data-cx="' + (mine ? 'menu' : 'rpt') + '" data-id="' + id + '" aria-label="পোস্টের অপশন">⋮</button>' + '</div>' +
-    '<div class="cxq" style="' + cxBgCss(p.bg) + '"><p>' + esc(p.text) + '</p></div>' + cxBkCard(p) + '<div class="cxa">' +
+    (p.rt ? '<div class="cxsr">' + stars(p.rt) + '</div>' : '') + '<div class="cxq" style="' + cxBgCss(p.bg) + '"><p>' + esc(p.text) + '</p></div>' + cxBkCard(p) + '<div class="cxa">' +
     '<button class="' + (r === 'like' ? 'on' : '') + '" data-cx="react" data-r="like" data-id="' + id + '" aria-label="পছন্দ">' + IC.like + '<span>' + fmtN(p.likes || 0) + '</span></button>' +
     '<button class="' + (r === 'dislike' ? 'on' : '') + '" data-cx="react" data-r="dislike" data-id="' + id + '" aria-label="অপছন্দ">' + IC.dislike + '<span>' + fmtN(p.dislikes || 0) + '</span></button>' +
     '<button data-cx="comments" data-id="' + id + '" aria-label="মন্তব্য">' + IC.chat + '<span>' + fmtN(p.cmts || 0) + '</span></button>' +
-    '<button data-cx="share" data-id="' + id + '" aria-label="শেয়ার">' + IC.share + '</button>' + '<button class="cxbm' + (store.get('jp_sposts', []).indexOf(p.id) >= 0 ? ' on' : '') + '" data-cx="bm" data-id="' + id + '" aria-label="সেভ করুন">' + IC.save + '</button></div></article>';
+    '<button data-cx="share" data-id="' + id + '" aria-label="শেয়ার">' + IC.share + '</button>' + '<button class="cxbm' + (store.get('jp_sposts', []).indexOf(p.id) >= 0 ? ' on' : '') + '" data-cx="bm" data-id="' + id + '" aria-label="সেভ করুন">' + IC.save + '</button></div>' + (cxMode === 'mine' && mine ? '<div class="mced"><button data-cx="edit" data-id="' + id + '">' + IC.pen + ' Edit</button><button class="dl" data-cx="del" data-id="' + id + '">' + IC.trash + ' Delete</button></div>' : '') + '</article>';
 }
 function cxDraw() {
   const w = $('#cxFeed'); if (!w) return; const sp = store.get('jp_sposts', []); const mineS = () => cxPosts.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
@@ -5704,10 +5825,10 @@ function viewSaved() { cxMode = 'saved'; return headerPage('সেভ করা 
 function viewMyPosts() { cxMode = 'mine'; return headerPage('আমার পোস্টসমূহ', true) + '<main class="page cxw"><div id="cxFeed"><div class="empty">লোড হচ্ছে…</div></div></main>'; }
 function cxAfter() { cxLoad(); setTimeout(cxLockUi, 50); if (cxEdit) cxOpenCompose(); else if (cxPre) { if (cxLim() > 0) { toast('আজকের ২টি পোস্ট শেষ। ' + cxWaitTxt(cxLim()) + ' পরে আবার করতে পারবেন'); cxPre = null; } else cxOpenCompose(); } }
 function cxComposeHtml() {
-  const p = cxEdit ? cxEditP : null; if (p) cxSel = p.bg || cxSel;
+  const p = cxEdit ? cxEditP : null; if (p) { cxSel = p.bg || cxSel; cxRt = p.rt || 0; } else if (!cxPre) cxRt = 0; const _pt = p ? '' : cxPreTxt; cxPreTxt = '';
   return '<section class="cxcomp"><div class="cxch"><button class="cxx2" data-cx="cancel" aria-label="বন্ধ করুন">✕</button><b>' + (p ? 'পোস্ট এডিট করুন' : 'নতুন পোস্ট') + '</b><button class="cxpost" data-cx="send">' + (p ? 'আপডেট' : 'পোস্ট') + '</button></div>' +
     (p ? (p.bk ? '<div class="cxbpick"><b>বই:</b> ' + esc(p.bk.t) + '</div>' : '') : '<h4>কোন বই সম্পর্কে লিখছেন?</h4><label class="cxbs">' + IC.search + '<input id="cxBs" type="search" placeholder="বই বা লেখকের নাম খুঁজুন…" autocomplete="off"></label><div id="cxBsR" class="cxbsr"></div><select id="cxBk" class="cxsel">' + cxElig().map((x) => '<option value="' + esc(x.id) + '"' + (cxPre && String(cxPre) === String(x.id) ? ' selected' : '') + '>' + esc(x.t) + (x.a ? ' — ' + esc(x.a) : '') + '</option>').join('') + '</select>') +
-    '<textarea id="cxTxt" maxlength="500" rows="4" placeholder="আপনার উপন্যাস সম্পর্কে কিছু লিখুন..." aria-label="পোস্ট লিখুন">' + (p ? esc(p.text) : '') + '</textarea><div class="cxcnt"><span id="cxN">' + bn(p ? p.text.length : 0) + '/৫০০</span></div>' +
+    '<textarea id="cxTxt" maxlength="500" rows="4" placeholder="আপনার উপন্যাস সম্পর্কে কিছু লিখুন..." aria-label="পোস্ট লিখুন">' + (p ? esc(p.text) : esc(_pt)) + '</textarea><div class="cxrt" id="cxRt"><small>বইয়ে স্টার (ঐচ্ছিক)</small>' + [1, 2, 3, 4, 5].map((i) => '<button type="button" class="' + (i <= cxRt ? 'on' : '') + '" data-cx="rt" data-v="' + i + '" aria-label="' + bn(i) + ' স্টার">★</button>').join('') + '</div><div class="cxcnt"><span id="cxN">' + bn(p ? p.text.length : 0) + '/৫০০</span></div>' +
     '<p class="acerr" id="cxErr" role="alert"></p><small class="cxnote">(দিনে সর্বোচ্চ ২টি পোস্ট করা যায়)</small></section>';
 }
 let cxAllB = null;
@@ -5733,13 +5854,13 @@ async function cxSend() {
   const btn = $('[data-cx=send]'); if (btn) btn.disabled = true; const a = getAcct();
   try {
     if (cxEdit) {
-      await f.doc('posts/' + cxEdit).update({ text: t.slice(0, 500), bg: cxSel });
+      await f.doc('posts/' + cxEdit).update({ text: t.slice(0, 500), bg: cxSel, rt: cxRt || 0 });
       toast('পোস্ট আপডেট হয়েছে'); cxEdit = null; cxEditP = null;
     } else {
       const d0 = new Date(); d0.setHours(0, 0, 0, 0); let today = 0;
       try { const q0 = await f.collection('posts').where('uid', '==', cxMe).get(); today = q0.docs.filter((d) => (d.data().at || 0) >= d0.getTime()).length; } catch (e0) { /* ignore */ }
       if (today >= 2) { cxBusy = false; if (btn) btn.disabled = false; return err('আজ আপনি ২টি পোস্ট করে ফেলেছেন। দিনে সর্বোচ্চ ২টি পোস্ট করা যায়।'); }
-      await f.collection('posts').add({ bk: { id: String(bkSel.id), t: String(bkSel.t).slice(0, 80), a: String(bkSel.a || '').slice(0, 60), cv: bkSel.cv || '' }, name: (a && a.name) || 'অতিথি পাঠক', uid: cxMe, text: t.slice(0, 500), bg: cxSel, st: 'ok', pub: true, at: Date.now(), likes: 0, dislikes: 0, cmts: 0 });
+      await f.collection('posts').add({ bk: { id: String(bkSel.id), t: String(bkSel.t).slice(0, 80), a: String(bkSel.a || '').slice(0, 60), cv: bkSel.cv || '' }, name: (a && a.name) || 'অতিথি পাঠক', uid: cxMe, text: t.slice(0, 500), bg: cxSel, st: 'ok', pub: true, at: Date.now(), likes: 0, dislikes: 0, cmts: 0, rt: cxRt || 0 }); cxRt = 0;
       { const lg = store.get('jp_postlog', []).filter((x) => Date.now() - x < 864e5); lg.push(Date.now()); store.set('jp_postlog', lg); } toast('পোস্ট প্রকাশ হয়েছে');
     }
     const _w = $('.cxw'); if (_w) { _w.classList.remove('cxwr', 'cxwe'); void 0; } const c = $('#cxCompose'); if (c) c.innerHTML = ''; $$('.cxopts button').forEach((b) => b.classList.remove('on')); cxLoad(); cxLockUi();
@@ -5822,6 +5943,43 @@ function cxCmDel(pid, cid, after) {
     } catch (e) { toast('মন্তব্য মোছা যায়নি'); }
   });
 }
+/* ===== আমার কমিউনিটি: পোস্ট + মন্তব্য + বইয়ের স্টার (এডিট/ডিলিট) ===== */
+let mcTab = 'p', mcRv = [], cxRt = 0, cxPreTxt = '';
+function viewMyCom() {
+  const a = getAcct(), nm = a ? a.name : 'অতিথি পাঠক';
+  return headerPage('আমার কমিউনিটি', true, '<button class="icon-btn" data-act="go" data-href="/notices" aria-label="নোটিফিকেশন">' + IC.bell + '</button>') + '<main class="page cxw mcw"><div class="mctabs" role="tablist"><button data-mc="p" class="' + (mcTab === 'p' ? 'on' : '') + '">আমার পোস্টসমূহ</button><button data-mc="c" class="' + (mcTab === 'c' ? 'on' : '') + '">আমার কমেন্টস</button></div>' +
+    '<div class="mcwho"><span class="m2av">' + esc(Array.from(nm)[0]) + '</span><div><b>' + esc(nm) + '</b><small>প্রোফাইল · ' + (mcTab === 'p' ? 'আমার পোস্টসমূহ' : 'আমার কমেন্টস') + '</small></div></div><div id="mcBody"></div></main>';
+}
+function mcDraw() {
+  const b = $('#mcBody'); if (!b) return;
+  if (mcTab === 'p') { b.innerHTML = '<div id="cxFeed"><div class="empty">লোড হচ্ছে…</div></div>'; cxMyLoad('mine'); } else mcCm();
+}
+async function mcCm() {
+  const body = $('#mcBody'); if (!body) return; body.innerHTML = '<div class="empty">লোড হচ্ছে…</div>';
+  const f = await cxFs(), ids = Object.keys(store.get('jp_reviewed', {})); const uid = myUid(); const rv = [];
+  if (f) for (const id of ids) { try { const d = await f.doc('books/' + id + '/comments/' + uid).get(); if (d.exists) rv.push(Object.assign({ bid: id }, d.data())); } catch (e) { /* ignore */ } }
+  mcRv = rv; const cm = cxMyCm(); const b2 = $('#mcBody'); if (!b2 || mcTab !== 'c') return;
+  b2.innerHTML = '<h3 class="mch">বইয়ে দেওয়া স্টার ও রিভিউ</h3>' + (rv.length ? rv.map((r) => { const m = bkMeta(r.bid) || {}; return '<div class="mcc"><div class="mcr"><div class="mccv"><img src="' + esc(m.cover || coverUri({ title: m.title || 'বই' })) + '" alt=""></div><div class="mcin"><b>' + esc(m.title || 'বই') + '</b>' + (m.author ? '<span>- ' + esc(m.author) + '</span>' : '') + '<div>' + stars(r.rate || 0) + '</div><p>' + esc(r.text) + '</p><small>' + cmDate(r.at) + '</small></div></div>' +
+    '<div class="mcbt"><button data-mc="rv-edit" data-id="' + esc(r.bid) + '">' + IC.pen + ' Edit</button><button class="dl" data-mc="rv-del" data-id="' + esc(r.bid) + '">' + IC.trash + ' Delete</button></div><button class="mcpost" data-mc="rv-post" data-id="' + esc(r.bid) + '">এই স্টার দিয়ে কমিউনিটিতে পোস্ট করুন</button></div>'; }).join('') : '<div class="empty">আপনি এখনো কোনো বইয়ে স্টার দেননি।</div>') +
+    '<h3 class="mch">পোস্টে করা মন্তব্য</h3>' + (cm.length ? cm.map((c) => '<div class="mcc"><div class="mcin"><small>পোস্ট: ' + esc(c.pt || '') + '…</small><p>' + esc(c.text) + '</p><small>' + cmDate(c.at) + '</small></div><div class="mcbt"><button data-mc="cm-edit" data-pid="' + esc(c.pid) + '" data-cid="' + esc(c.cid) + '">' + IC.pen + ' Edit</button><button class="dl" data-mc="cm-del" data-pid="' + esc(c.pid) + '" data-cid="' + esc(c.cid) + '">' + IC.trash + ' Delete</button></div></div>').join('') : '<div class="empty">আপনি এখনো কোনো পোস্টে মন্তব্য করেননি।</div>');
+}
+document.addEventListener('click', async (ev) => {
+  const el = ev.target.closest ? ev.target.closest('[data-mc]') : null; if (!el) return; const a = el.dataset.mc, f = SFB();
+  if (a === 'p' || a === 'c') { mcTab = a; $$('.mctabs button').forEach((x) => x.classList.toggle('on', x === el)); const s = $('.mcwho small'); if (s) s.textContent = 'প্রোফাইল · ' + (a === 'p' ? 'আমার পোস্টসমূহ' : 'আমার কমেন্টস'); mcDraw(); return; }
+  if (a === 'rv-edit') { const r = mcRv.find((x) => String(x.bid) === el.dataset.id); if (!r) return; rvRate = r.rate || 0;
+    openSheet('<div class="grab"></div><h3>স্টার ও রিভিউ এডিট</h3><div class="cmst" role="radiogroup">' + [1, 2, 3, 4, 5].map((i) => '<button type="button" role="radio" class="' + (i <= rvRate ? 'on' : '') + '" aria-checked="' + (i === rvRate) + '" data-s="rv-star" data-v="' + i + '">★</button>').join('') + '</div><textarea id="mcTx" class="mctx" maxlength="200" rows="4">' + esc(r.text) + '</textarea><p class="acerr" id="mcErr"></p><button class="btn" data-mc="rv-save" data-id="' + esc(r.bid) + '">সেভ করুন</button>'); return; }
+  if (a === 'rv-save') { const r = mcRv.find((x) => String(x.bid) === el.dataset.id), t = (($('#mcTx') || {}).value || '').trim(), er = $('#mcErr'); if (!r) return; if (!rvRate) { if (er) er.textContent = 'স্টার দিন'; return; } if (!t) { if (er) er.textContent = 'লিখুন'; return; }
+    try { await f.doc('books/' + r.bid + '/comments/' + myUid()).update({ text: t.slice(0, 200), rate: rvRate }); r.text = t; r.rate = rvRate; closeSheet(); mcCm(); toast('আপডেট হয়েছে'); } catch (e) { if (er) er.textContent = 'সেভ হয়নি' + cxWhy(e) + ' (খুব পুরনো রিভিউ এডিট করা যায় না)'; } return; }
+  if (a === 'rv-del') { const bid = el.dataset.id; showDialog({ title: 'স্টার ও রিভিউ মুছবেন?', text: 'এটি বই থেকে মুছে যাবে।', no: 'না', yes: 'হ্যাঁ, মুছুন', onYes: async () => { try { await f.doc('books/' + bid + '/comments/' + myUid()).delete(); f.doc('books/' + bid).update({ cmts: SINC(-1) }).catch(() => {}); const m = store.get('jp_reviewed', {}); delete m[bid]; store.set('jp_reviewed', m); mcCm(); toast('মুছে ফেলা হয়েছে'); } catch (e) { toast('মোছা যায়নি' + cxWhy(e) + ' (খুব পুরনো রিভিউ মোছা যায় না)'); } } }); return; }
+  if (a === 'rv-post') { const r = mcRv.find((x) => String(x.bid) === el.dataset.id); if (!r) return; if (!cxElig().some((x) => String(x.id) === String(r.bid))) { toast('পোস্ট করতে এই বইয়ের অন্তত ৩টি পর্ব পড়তে হবে'); return; } cxPre = r.bid; cxPreTxt = r.text; cxRt = r.rate || 0; nav('/community'); return; }
+  if (a === 'cm-edit') { const c = cxMyCm().find((x) => x.cid === el.dataset.cid); if (!c) return; openSheet('<div class="grab"></div><h3>মন্তব্য এডিট</h3><textarea id="mcTx" class="mctx" maxlength="300" rows="4">' + esc(c.text) + '</textarea><p class="acerr" id="mcErr"></p><button class="btn" data-mc="cm-save" data-pid="' + esc(c.pid) + '" data-cid="' + esc(c.cid) + '">সেভ করুন</button>'); return; }
+  if (a === 'cm-save') { const t = (($('#mcTx') || {}).value || '').trim(), er = $('#mcErr'); if (!t) { if (er) er.textContent = 'লিখুন'; return; }
+    try { await f.doc('posts/' + el.dataset.pid + '/comments/' + el.dataset.cid).update({ text: t.slice(0, 300) }); store.set('jp_mycm', cxMyCm().map((c) => (c.cid === el.dataset.cid ? Object.assign({}, c, { text: t.slice(0, 300) }) : c))); closeSheet(); mcCm(); toast('আপডেট হয়েছে'); } catch (e) { if (er) er.textContent = 'সেভ হয়নি' + cxWhy(e); } return; }
+  if (a === 'cm-del') { cxCmDel(el.dataset.pid, el.dataset.cid, () => mcCm()); }
+});
+document.addEventListener('click', (e) => { const b = e.target.closest ? e.target.closest('[data-cx=rt]') : null; if (!b) return; const v = +b.dataset.v; cxRt = cxRt === v ? 0 : v; $$('.cxrt button').forEach((x, i) => x.classList.toggle('on', i < cxRt)); });
+document.addEventListener('click', (e) => { const g = e.target.closest ? e.target.closest('[data-gl]') : null; if (!g) return; if (typeof window.jpGoogleLogin === 'function') window.jpGoogleLogin(); else toast('Google লগইন এখনো চালু হয়নি'); });
+
 function viewMyComments() {
   const l = cxMyCm();
   return headerPage('আমার মন্তব্যসমূহ', true) + '<main class="page cxw" id="cxMc">' + (l.length ? l.map((c) => '<div class="cxmc"><small>পোস্ট: ' + esc(c.pt || '') + '…</small><p>' + esc(c.text) + '</p><small>' + cmDate(c.at) + '</small> &nbsp; <button class="dlb2" data-cx="mcdel" data-pid="' + esc(c.pid) + '" data-cid="' + esc(c.cid) + '">মুছুন</button></div>').join('') : '<div class="empty">আপনি এখনো কোনো মন্তব্য করেননি।</div>') + '</main>';
@@ -6061,7 +6219,7 @@ let acPhoto = null;
 function avatarHtml(a, big) { return '<div class="avatar' + (big ? ' big' : '') + '">' + esc(Array.from((a && a.name) || 'প')[0]) + '</div>'; }
 function acctSheet() {
   const a = getAcct(); acPhoto = a ? a.photo : null;
-  return '<div class="grab"></div><h3>' + (a ? 'প্রোফাইল সম্পাদনা' : 'প্রোফাইল তৈরি করুন') + '</h3><div class="sub">শুধু নাম লাগবে। তথ্য আপনার এই ডিভাইসেই থাকবে।</div><form data-form="acct-save">' +
+  return '<div class="grab"></div><h3>' + (a ? 'প্রোফাইল সম্পাদনা' : 'প্রোফাইল তৈরি করুন') + '</h3><div class="sub">শুধু নাম লাগবে। তথ্য আপনার এই ডিভাইসেই থাকবে।</div>' + (a ? '' : GBTN) + '<form data-form="acct-save">' +
     '<div class="scard"><span class="lbl">নাম *</span><input id="acName" maxlength="30" autocomplete="name" value="' + esc(a ? a.name : '') + '"></div><div class="scard"><span class="lbl">লিঙ্গ *</span><select id="acGn"><option value="">নির্বাচন করুন</option>' + [['m', 'পুরুষ'], ['f', 'নারী'], ['o', 'অন্যান্য / বলতে চাই না']].map((x) => '<option value="' + x[0] + '"' + (a && a.gender === x[0] ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></div><p class="acerr" id="acErr"></p><button class="bigbtn" type="submit">সংরক্ষণ করুন</button></form>';
 }
 function photoResize(file) {
@@ -6183,11 +6341,11 @@ function viewMe() {
   const nm = a ? a.name : 'অতিথি পাঠক';
   return '<main class="page me2"><div class="m2top"><h1>আমার</h1><div class="m2ic"><button class="m2gear" data-act="go" data-href="/notices" aria-label="নোটিফিকেশন">' + IC.bell + '</button><button class="m2gear" data-act="go" data-href="/profile" aria-label="সেটিংস">' + IC.gear + '</button></div></div>' +
     '<div class="m2who c"><div class="m2av">' + esc(Array.from(nm)[0]) + '</div><h2>' + esc(nm) + '</h2><p>' + (a ? 'নীল চিরকুটের পাঠক' : 'প্রোফাইল তৈরি করে শুরু করুন') + '</p><button class="m2ed" data-act="acct-open" data-v="' + (a ? 'edit' : 'new') + '">' + (a ? 'আপডেট করুন' : 'তৈরি করুন') + '</button></div>' +
-    '<div class="m2tl">' + tile(IC.save, 'সেভ পোস্ট', '/saved') + tile(ICO('<path d="M7 4h10v17l-5-4-5 4z"/>'), 'সেভ বুকস', '/lib?tab=bm') + tile(ICO('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 3-5.5 6-5.5s6 2 6 5.5"/><path d="M16 5a3 3 0 0 1 0 6M18 14.5c2 .6 3 2.3 3 5.5"/>'), 'মাই কমিউনিটি', '/community') + tile(IC.pen, 'রাইটার প্যানেল', '/w') + tile(IC.chat, 'লাইভ চ্যাট সাপোর্ট', '/support') + '</div>' +
+    '<div class="m2tl">' + tile(IC.save, 'সেভ পোস্ট', '/saved') + tile(ICO('<path d="M7 4h10v17l-5-4-5 4z"/>'), 'সেভ বুকস', '/lib?tab=bm') + tile(IC.chat, 'মেসেজ', '/msg') + tile(IC.pen, 'রাইটার প্যানেল', '/w') + tile(ICO('<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/>'), 'লাইভ চ্যাট সাপোর্ট', '/support') + '</div>' +
     sec('এইমাত্র পড়া বই', '/lib?tab=hist', hist.length ? rail(hist) : '<div class="m2em">এখনো কোনো বই পড়া হয়নি</div>') +
     sec('ডাউনলোড করা বই', '/lib?tab=dl', dlIds.length ? rail(dlIds) : '<div class="m2em">কোনো ডাউনলোড নেই</div>') +
-    '<div class="m2h">আমার নীল চিরকুট</div><div class="pcard m2rows">' + mrow('user', 'ফলো করা লেখক', '', '', 'data-act="go" data-href="/following"') + mrow('chat', 'আমার সকল মন্তব্য', '', '', 'data-act="go" data-href="/mycomments"') + '</div>' +
-    (a ? '<div class="m2acc"><button class="m2del" data-act="acct-del">' + IC.trash + 'অ্যাকাউন্ট ডিলিট</button><button class="m2out" data-act="acct-logout">' + IC.user + 'লগআউট</button></div>' : '') + '</main>';
+    '<div class="m2h">আমার নীল চিরকুট</div><div class="pcard m2rows">' + mrow('grid', 'অ্যাপের সকল ক্যাটাগরি সমূহ', '', '', 'data-act="go" data-href="/cat"') + mrow('user', 'ফলো করা লেখক', '', '', 'data-act="go" data-href="/following"') + '' + '</div>' +
+    '<div class="m2acc">' + (a ? '<button class="m2del" data-act="acct-del">' + IC.trash + 'অ্যাকাউন্ট ডিলিট</button><button class="m2out" data-act="acct-logout">' + IC.user + 'লগআউট</button>' : '') + '<button data-act="go" data-href="/mycom">' + IC.chat + 'আমার কমিউনিটি</button><button data-act="go" data-href="/mycom/c">' + IC.pen + 'আমার কমেন্টস</button></div></main>';
 }
 function viewProfile() {
   const a = getAcct(); const t = store.get('jp_time', {}); t[secsKey] = secs;
